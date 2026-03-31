@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic IQ Quiz App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>IQ Quiz</h1>
+            <div class="header-right">
+                <div class="theme-switcher">
+                    <input type="checkbox" id="theme-toggle">
+                    <label for="theme-toggle" class="toggle-slider">
+                        <svg class="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.106a.75.75 0 010 1.06l-1.591 1.591a.75.75 0 11-1.06-1.06l1.591-1.591a.75.75 0 011.06 0zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5h2.25a.75.75 0 01.75.75zM17.894 17.894a.75.75 0 01-1.06 0l-1.591-1.591a.75.75 0 111.06-1.06l1.591 1.591a.75.75 0 010 1.06zM12 21.75a.75.75 0 01-.75-.75v-2.25a.75.75 0 011.5 0v2.25a.75.75 0 01-.75.75zM5.106 17.894a.75.75 0 010-1.06l1.591-1.591a.75.75 0 011.06 1.06l-1.591 1.591a.75.75 0 01-1.06 0zM3 12a.75.75 0 01.75-.75h2.25a.75.75 0 010 1.5H3.75A.75.75 0 013 12zM6.106 5.106a.75.75 0 011.06 0l1.591 1.591a.75.75 0 01-1.06 1.06L6.106 6.166a.75.75 0 010-1.06z"/></svg>
+                        <svg class="moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 004.472-.69a.75.75 0 01.976.976A10.5 10.5 0 119.528 1.718z" clip-rule="evenodd" /></svg>
+                    </label>
+                </div>
+                <div id="quiz-header-info" class="hidden">
+                    <div id="timer-container">
+                        <span id="timer-text">20</span>
+                    </div>
+                    <div id="progress-container">
+                        <div id="progress-text">Loading...</div>
+                        <div class="progress-bar">
+                            <div id="progress-fill"></div>
+                        </div>
+                    </div>
+                </div>
+                <button id="terminate-btn" class="secondary-btn hidden">End Test</button>
+            </div>
+        </header>
+        
+        <div id="config-area">
+            <h2>Test Configuration</h2>
+            <div id="high-score-area">
+                Your High Score: <span id="high-score-display">0</span>
+            </div>
+            <p>Choose your challenge level and the number of questions.</p>
+            
+            <div class="config-group">
+                <label>Difficulty Level:</label>
+                <div id="level-selection">
+                    <input type="radio" id="level-beginner" name="level" value="beginner" checked>
+                    <label for="level-beginner">Beginner</label>
+                    <input type="radio" id="level-intermediate" name="level" value="intermediate">
+                    <label for="level-intermediate">Intermediate</label>
+                    <input type="radio" id="level-advanced" name="level" value="advanced">
+                    <label for="level-advanced">Advanced</label>
+                </div>
+            </div>
+
+            <div class="config-group">
+                <label for="category-selection">Category:</label>
+                <select id="category-selection">
+                    <option value="all">All Categories</option>
+                    <!-- Options populated by JS -->
+                </select>
+            </div>
+
+            <div class="config-group">
+                <label>Number of Questions:</label>
+                <select id="question-count">
+                    <option value="10">10 Questions (Quick)</option>
+                    <option value="25">25 Questions (Standard)</option>
+                    <option value="50">50 Questions (Full)</option>
+                </select>
+            </div>
+
+            <div class="config-group zen-mode-group">
+                <input type="checkbox" id="zen-mode">
+                <label for="zen-mode">Zen Mode (No Timer)</label>
+            </div>
+
+            <button id="start-btn" class="primary-btn">Start Test</button>
+        </div>
+
+        <main id="quiz-area" class="hidden">
+            <h2 id="question-text"></h2>
+            <div id="options-container">
+                <!-- Option buttons will be injected here by JavaScript -->
+            </div>
+        </main>
+
+        <div id="result-area" class="hidden">
+            <h2>Test Complete!</h2>
+            <div id="iq-score-container">
+                <span id="iq-score-label">Your Simulated IQ Score</span>
+                <span id="iq-score-value"></span>
+            </div>
+            <p id="score-text"></p>
+            <h3>Question-by-Question Analysis</h3>
+            <div id="results-graph-container">
+                <!-- Graph bars will be injected here -->
+            </div>
+            <button id="restart-btn" class="primary-btn">Restart Test</button>
+        </div>
+        <footer>
+            <p>IQ Quiz App &copy; 2024. For entertainment purposes only.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
