@@ -93,6 +93,40 @@
         </footer>
     </div>
 
+    <!-- Terms and Conditions Area -->
+    <div id="tnc-container" class="app-container auth-box hidden">
+        <div class="auth-header">
+            <img src="IQ-logo.png" alt="IQ Master Logo" class="auth-logo">
+            <h1 id="tnc-title">Terms & Conditions</h1>
+            <p id="tnc-subtitle">Please review and accept to continue</p>
+        </div>
+        
+        <div class="tnc-content">
+            <p>Welcome to IQ Master! By using our application, you agree to the following terms:</p>
+            <ul>
+                <li><strong>Entertainment Purposes Only:</strong> The IQ scores generated are simulated and not clinically valid.</li>
+                <li><strong>Data Usage:</strong> We securely authenticate your account using Firebase. We do not sell your personal data.</li>
+                <li><strong>Conduct:</strong> You agree not to exploit, hack, or abuse the testing mechanism.</li>
+            </ul>
+            <p>Enjoy testing your logic and intelligence!</p>
+        </div>
+        
+        <div class="tnc-checkbox-group">
+            <input type="checkbox" id="tnc-checkbox">
+            <label for="tnc-checkbox">I have read and agree to the Terms & Conditions.</label>
+        </div>
+        
+        <button id="tnc-accept-btn" class="primary-btn auth-submit" disabled>Accept & Continue</button>
+        <button id="tnc-decline-btn" class="secondary-btn" style="width: 100%; margin-top: 15px;">Decline & Logout</button>
+        
+        <footer class="auth-footer" style="margin-top: 25px;">
+            <p>&copy; 2024 IQ Master. All rights reserved.</p>
+            <p class="developed-by">
+                Developed by <span>Ananya & Atharv</span>
+            </p>
+        </footer>
+    </div>
+
     <div class="app-container hidden" id="main-app-container">
         <header>
             <div class="header-left">

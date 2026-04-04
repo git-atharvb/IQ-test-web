@@ -262,6 +262,10 @@ const categorySelection = document.getElementById('category-selection');
 const zenModeCheckbox = document.getElementById('zen-mode');
 const themeToggle = document.getElementById('theme-toggle');
 const authContainer = document.getElementById('auth-container');
+const tncContainer = document.getElementById('tnc-container');
+const tncCheckbox = document.getElementById('tnc-checkbox');
+const tncAcceptBtn = document.getElementById('tnc-accept-btn');
+const tncDeclineBtn = document.getElementById('tnc-decline-btn');
 const mainAppContainer = document.getElementById('main-app-container');
 const authForm = document.getElementById('auth-form');
 const authEmail = document.getElementById('auth-email');
@@ -567,15 +571,29 @@ function restartQuiz() {
 // --- Authentication Functions ---
 onAuthStateChanged(auth, (user) => {
     if (user) {
-        // User is signed in, hide login window, show main app
         authContainer.classList.add('hidden');
-        mainAppContainer.classList.remove('hidden');
         userInfoDisplay.textContent = user.email || user.displayName || "User";
         userInfoDisplay.style.display = "inline-block";
+        
+        // Check if user has previously accepted T&C on this device
+        const termsAccepted = localStorage.getItem('termsAccepted_' + user.uid);
+        if (termsAccepted === 'true') {
+            tncContainer.classList.add('hidden');
+            mainAppContainer.classList.remove('hidden');
+        } else {
+            // Show T&C screen, hide main app
+            mainAppContainer.classList.add('hidden');
+            tncContainer.classList.remove('hidden');
+            
+            // Reset checkbox and button state
+            tncCheckbox.checked = false;
+            tncAcceptBtn.disabled = true;
+        }
     } else {
         // User is signed out, show login window, hide main app
         authContainer.classList.remove('hidden');
         mainAppContainer.classList.add('hidden');
+        tncContainer.classList.add('hidden');
         userInfoDisplay.textContent = "";
         userInfoDisplay.style.display = "none";
         
@@ -592,6 +610,28 @@ onAuthStateChanged(auth, (user) => {
         });
         restartQuiz(); // Reset quiz state in case they log out mid-quiz
     }
+});
+
+// --- T&C Functions ---
+tncCheckbox.addEventListener('change', (e) => {
+    tncAcceptBtn.disabled = !e.target.checked;
+});
+
+tncAcceptBtn.addEventListener('click', () => {
+    if (auth.currentUser && tncCheckbox.checked) {
+        localStorage.setItem('termsAccepted_' + auth.currentUser.uid, 'true');
+        tncContainer.classList.add('hidden');
+        mainAppContainer.classList.remove('hidden');
+    }
+});
+
+tncDeclineBtn.addEventListener('click', () => {
+    signOut(auth).then(() => {
+        setTimeout(() => {
+            authMessage.textContent = "You must accept the Terms & Conditions to use IQ Master.";
+            authMessage.style.color = "var(--error-color)";
+        }, 50);
+    });
 });
 
 let isLoginMode = true;

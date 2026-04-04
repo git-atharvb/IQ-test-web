@@ -524,12 +524,71 @@ h1 {
     margin-right: 8px;
 }
 
+/* --- Terms and Conditions Styles --- */
+.tnc-content {
+    max-height: 180px;
+    overflow-y: auto;
+    background-color: rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 20px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    text-align: left;
+}
+
+.tnc-content ul {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding-left: 20px;
+}
+
+.tnc-content li {
+    margin-bottom: 6px;
+}
+
+.light-mode .tnc-content {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.tnc-checkbox-group {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.tnc-checkbox-group input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary-color);
+    cursor: pointer;
+    margin-top: 2px;
+}
+
+.tnc-checkbox-group label {
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    cursor: pointer;
+    line-height: 1.4;
+}
+
 .auth-submit {
     width: 100%;
     padding: 14px;
     font-size: 1.1rem;
     margin-top: 10px;
     box-shadow: var(--shadow-main);
+}
+
+.primary-btn:disabled, 
+.auth-submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
 }
 
 .auth-divider {
