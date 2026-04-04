@@ -69,7 +69,12 @@ const uiTranslations = {
         simulatedScore: "Your Simulated IQ Score", restartTest: "Restart Test",
         wait: "Please wait...", createAccount: "Create Account", signupText: "Sign up to start tracking your IQ scores",
         alreadyAccount: "Already have an account?", loginLink: "Log in",
-        adaptive: "Adaptive"
+        adaptive: "Adaptive", reviewAnswers: "Review Incorrect Answers",
+        cat_math: "Math", cat_logic: "Logic", cat_general: "General", cat_science: "Science", cat_history: "History", cat_geography: "Geography", cat_arts: "Arts", cat_sociology: "Sociology", cat_philosophy: "Philosophy", cat_economics: "Economics",
+        alert_pwdMatch: "Passwords do not match.", alert_regSuccess: "Registration successful!", alert_enterEmail: "Please enter your email address first to reset your password.", alert_resetSent: "Password reset email sent! Check your inbox.", alert_logoutSuccess: "Thank you for using IQ Master! You have been successfully logged out.", alert_acceptTnc: "You must accept the Terms & Conditions to use IQ Master.",
+        confirm_langChange: "Language changed. Do you want to restart the test to apply the new language to the questions?", confirm_endTest: "Are you sure you want to end the test? Your progress will be lost.",
+        feedback_perfect: "Perfect! You're a logical genius!", feedback_great: "Great job! You have very strong cognitive skills.", feedback_good: "Good effort, but there's room for improvement.", feedback_keepPracticing: "Keep practicing! Logic puzzles take time and repetition.",
+        score_earned: "You earned <strong>{0}</strong> points out of a possible {1} ({2}%).", score_simulated: "*This is a simulated score for entertainment purposes.", ans_timeout: "No answer (Timeout)", exp_default: "The correct logical deduction leads to {0}. Review this specific concept to improve your accuracy in future tests.", prog_points: "Points: ", prog_question: "Question {0} of {1}", q_label: "Q:", your_ans: "Your Answer:", correct_ans: "Correct Answer:"
     },
     es: {
         welcomeBack: "Bienvenido", loginToContinue: "Inicia sesión para continuar",
@@ -84,7 +89,12 @@ const uiTranslations = {
         simulatedScore: "Tu coeficiente intelectual simulado", restartTest: "Reiniciar prueba",
         wait: "Por favor espera...", createAccount: "Crear cuenta", signupText: "Regístrate para rastrear tus puntajes",
         alreadyAccount: "¿Ya tienes cuenta?", loginLink: "Inicia sesión",
-        adaptive: "Adaptativo"
+        adaptive: "Adaptativo", reviewAnswers: "Revisar respuestas incorrectas",
+        cat_math: "Matemáticas", cat_logic: "Lógica", cat_general: "General", cat_science: "Ciencia", cat_history: "Historia", cat_geography: "Geografía", cat_arts: "Artes", cat_sociology: "Sociología", cat_philosophy: "Filosofía", cat_economics: "Economía",
+        alert_pwdMatch: "Las contraseñas no coinciden.", alert_regSuccess: "¡Registro exitoso!", alert_enterEmail: "Ingrese su correo electrónico para restablecer su contraseña.", alert_resetSent: "¡Correo de restablecimiento enviado! Revise su bandeja de entrada.", alert_logoutSuccess: "¡Gracias por usar IQ Master! Has cerrado sesión exitosamente.", alert_acceptTnc: "Debes aceptar los Términos y Condiciones para usar IQ Master.",
+        confirm_langChange: "Idioma cambiado. ¿Deseas reiniciar la prueba para aplicar el nuevo idioma a las preguntas?", confirm_endTest: "¿Estás seguro de que quieres terminar la prueba? Perderás tu progreso.",
+        feedback_perfect: "¡Perfecto! ¡Eres un genio lógico!", feedback_great: "¡Gran trabajo! Tienes habilidades cognitivas muy fuertes.", feedback_good: "Buen esfuerzo, pero hay margen de mejora.", feedback_keepPracticing: "¡Sigue practicando! Los acertijos lógicos requieren tiempo.",
+        score_earned: "Ganaste <strong>{0}</strong> puntos de {1} posibles ({2}%).", score_simulated: "*Esta es una puntuación simulada con fines de entretenimiento.", ans_timeout: "Sin respuesta (Tiempo agotado)", exp_default: "La deducción lógica correcta lleva a {0}. Revisa este concepto para mejorar en futuras pruebas.", prog_points: "Puntos: ", prog_question: "Pregunta {0} de {1}", q_label: "P:", your_ans: "Tu respuesta:", correct_ans: "Respuesta correcta:"
     },
     fr: {
         welcomeBack: "Bon retour", loginToContinue: "Connectez-vous pour continuer",
@@ -99,7 +109,12 @@ const uiTranslations = {
         simulatedScore: "Votre QI simulé", restartTest: "Recommencer",
         wait: "Veuillez patienter...", createAccount: "Créer un compte", signupText: "Inscrivez-vous pour suivre vos scores",
         alreadyAccount: "Déjà un compte ?", loginLink: "Connexion",
-        adaptive: "Adaptatif"
+        adaptive: "Adaptatif", reviewAnswers: "Revoir les mauvaises réponses",
+        cat_math: "Mathématiques", cat_logic: "Logique", cat_general: "Général", cat_science: "Science", cat_history: "Histoire", cat_geography: "Géographie", cat_arts: "Arts", cat_sociology: "Sociologie", cat_philosophy: "Philosophie", cat_economics: "Économie",
+        alert_pwdMatch: "Les mots de passe ne correspondent pas.", alert_regSuccess: "Inscription réussie !", alert_enterEmail: "Veuillez entrer votre e-mail pour réinitialiser votre mot de passe.", alert_resetSent: "E-mail de réinitialisation envoyé ! Vérifiez votre boîte de réception.", alert_logoutSuccess: "Merci d'utiliser IQ Master ! Vous avez été déconnecté avec succès.", alert_acceptTnc: "Vous devez accepter les conditions générales pour utiliser IQ Master.",
+        confirm_langChange: "Langue modifiée. Voulez-vous recommencer le test pour appliquer la nouvelle langue aux questions ?", confirm_endTest: "Êtes-vous sûr de vouloir terminer le test ? Votre progression sera perdue.",
+        feedback_perfect: "Parfait ! Vous êtes un génie de la logique !", feedback_great: "Bon travail ! Vous avez de très fortes compétences cognitives.", feedback_good: "Bel effort, mais il y a place à l'amélioration.", feedback_keepPracticing: "Continuez à vous entraîner ! Les énigmes logiques demandent du temps.",
+        score_earned: "Vous avez obtenu <strong>{0}</strong> points sur un possible de {1} ({2}%).", score_simulated: "*Il s'agit d'un score simulé à des fins de divertissement.", ans_timeout: "Pas de réponse (Délai écoulé)", exp_default: "La déduction logique correcte mène à {0}. Révisez ce concept pour améliorer votre précision.", prog_points: "Points : ", prog_question: "Question {0} sur {1}", q_label: "Q :", your_ans: "Votre réponse :", correct_ans: "Bonne réponse :"
     },
     hi: {
         welcomeBack: "वापसी पर स्वागत है", loginToContinue: "जारी रखने के लिए लॉगिन करें",
@@ -114,239 +129,37 @@ const uiTranslations = {
         simulatedScore: "आपका अनुमानित IQ", restartTest: "फिर से शुरू करें",
         wait: "कृपया प्रतीक्षा करें...", createAccount: "खाता बनाएं", signupText: "स्कोर ट्रैक करने के लिए साइन अप करें",
         alreadyAccount: "क्या आपके पास पहले से खाता है?", loginLink: "लॉग इन करें",
-        adaptive: "अनुकूली"
+        adaptive: "अनुकूली", reviewAnswers: "गलत उत्तरों की समीक्षा करें",
+        cat_math: "गणित", cat_logic: "तर्क", cat_general: "सामान्य", cat_science: "विज्ञान", cat_history: "इतिहास", cat_geography: "भूगोल", cat_arts: "कला", cat_sociology: "समाजशास्त्र", cat_philosophy: "दर्शनशास्त्र", cat_economics: "अर्थशास्त्र",
+        alert_pwdMatch: "पासवर्ड मेल नहीं खाते।", alert_regSuccess: "पंजीकरण सफल!", alert_enterEmail: "पासवर्ड रीसेट करने के लिए कृपया पहले अपना ईमेल पता दर्ज करें।", alert_resetSent: "पासवर्ड रीसेट ईमेल भेज दिया गया! अपना इनबॉक्स जांचें।", alert_logoutSuccess: "IQ Master का उपयोग करने के लिए धन्यवाद! आप सफलतापूर्वक लॉग आउट हो गए हैं।", alert_acceptTnc: "IQ Master का उपयोग करने के लिए आपको नियम और शर्तें स्वीकार करनी होंगी।",
+        confirm_langChange: "भाषा बदल गई। क्या आप प्रश्नों पर नई भाषा लागू करने के लिए परीक्षण को फिर से शुरू करना चाहते हैं?", confirm_endTest: "क्या आप वाकई परीक्षण समाप्त करना चाहते हैं? आपकी प्रगति नष्ट हो जाएगी।",
+        feedback_perfect: "बिल्कुल सही! आप एक तार्किक प्रतिभाशाली हैं!", feedback_great: "बहुत बढ़िया! आपके पास बहुत मजबूत संज्ञानात्मक कौशल हैं।", feedback_good: "अच्छा प्रयास, लेकिन सुधार की गुंजाइश है।", feedback_keepPracticing: "अभ्यास करते रहें! तर्क पहेली में समय और दोहराव लगता है।",
+        score_earned: "आपने संभावित {1} में से <strong>{0}</strong> अंक अर्जित किए ({2}%)।", score_simulated: "*यह मनोरंजन के उद्देश्य से एक सिम्युलेटेड स्कोर है।", ans_timeout: "कोई उत्तर नहीं (समय समाप्त)", exp_default: "सही तार्किक निष्कर्ष {0} की ओर ले जाता है। भविष्य में अपनी सटीकता में सुधार के लिए इसकी समीक्षा करें।", prog_points: "अंक: ", prog_question: "प्रश्न {0} / {1}", q_label: "प्रश्न:", your_ans: "आपका उत्तर:", correct_ans: "सही उत्तर:"
+    },
+    mr: {
+        welcomeBack: "पुन्हा स्वागत आहे", loginToContinue: "सुरू ठेवण्यासाठी लॉग इन करा",
+        loginBtn: "लॉग इन करा", or: "किंवा", continueGoogle: "Google सह सुरू ठेवा",
+        noAccount: "खाते नाही?", signUpLink: "साइन अप करा", acceptBtn: "स्वीकारा आणि पुढे जा",
+        endTest: "चाचणी समाप्त करा", logout: "लॉग आउट", yourHighScore: "तुमचा सर्वोच्च स्कोअर:",
+        chooseChallenge: "तुमची आव्हान पातळी आणि प्रश्नांची संख्या निवडा.",
+        difficulty: "कठिण पातळी:", beginner: "नवशिक्या", intermediate: "मध्यम", advanced: "प्रगत",
+        category: "श्रेणी:", allCategories: "सर्व श्रेणी", numQuestions: "प्रश्नांची संख्या:",
+        gameMode: "गेम मोड:", modeStandard: "प्रमाणित", modeZen: "झेन", modeSprint: "स्प्रिंट (५ मि)",
+        startTest: "चाचणी सुरू करा", testComplete: "चाचणी पूर्ण झाली!",
+        simulatedScore: "तुमचा अंदाजित IQ", restartTest: "पुन्हा सुरू करा",
+        wait: "कृपया प्रतीक्षा करा...", createAccount: "खाते तयार करा", signupText: "स्कोअर ट्रॅक करण्यासाठी साइन अप करा",
+        alreadyAccount: "तुमचे आधीच खाते आहे का?", loginLink: "लॉग इन करा",
+        adaptive: "अनुकूली", reviewAnswers: "चुकीच्या उत्तरांचे पुनरावलोकन करा",
+        cat_math: "गणित", cat_logic: "तर्क", cat_general: "सामान्य", cat_science: "विज्ञान", cat_history: "इतिहास", cat_geography: "भूगोल", cat_arts: "कला", cat_sociology: "समाजशास्त्र", cat_philosophy: "तत्त्वज्ञान", cat_economics: "अर्थशास्त्र",
+        alert_pwdMatch: "पासवर्ड जुळत नाहीत.", alert_regSuccess: "नोंदणी यशस्वी!", alert_enterEmail: "पासवर्ड रीसेट करण्यासाठी कृपया प्रथम तुमचा ईमेल पत्ता प्रविष्ट करा.", alert_resetSent: "पासवर्ड रीसेट ईमेल पाठवला! तुमचा इनबॉक्स तपासा.", alert_logoutSuccess: "IQ Master वापरल्याबद्दल धन्यवाद! तुम्ही यशस्वीरित्या लॉग आउट झाला आहात.", alert_acceptTnc: "IQ Master वापरण्यासाठी तुम्हाला नियम आणि अटी स्वीकारणे आवश्यक आहे.",
+        confirm_langChange: "भाषा बदलली. प्रश्नांवर नवीन भाषा लागू करण्यासाठी तुम्हाला चाचणी पुन्हा सुरू करायची आहे का?", confirm_endTest: "तुम्हाला नक्की चाचणी संपवायची आहे का? तुमची प्रगती नष्ट होईल.",
+        feedback_perfect: "परिपूर्ण! तुम्ही एक तार्किक نابغه आहात!", feedback_great: "उत्तम काम! तुमच्याकडे खूप मजबूत संज्ञानात्मक कौशल्ये आहेत.", feedback_good: "चांगला प्रयत्न, पण सुधारणेला वाव आहे.", feedback_keepPracticing: "सराव करत राहा! तर्क कोडी सोडवण्यासाठी वेळ आणि पुनरावृत्ती लागते.",
+        score_earned: "तुम्ही शक्य असलेल्या {1} पैकी <strong>{0}</strong> गुण मिळवले ({2}%).", score_simulated: "*हे मनोरंजनाच्या उद्देशाने एक सिम्युलेटेड स्कोअर आहे.", ans_timeout: "उत्तर नाही (वेळ संपली)", exp_default: "योग्य तार्किक निष्कर्ष {0} कडे नेतो. भविष्यातील चाचण्यांमध्ये तुमची अचूकता सुधारण्यासाठी या संकल्पनेचे पुनरावलोकन करा.", prog_points: "गुण: ", prog_question: "प्रश्न {0} / {1}", q_label: "प्र:", your_ans: "तुमचे उत्तर:", correct_ans: "बरोबर उत्तर:"
     }
 };
 
-// --- 3. Data Structure ---
-const baseQuestionBank = {
-  en: {
-    beginner: {
-        math: [
-            { q: "What is 12 x 12?", o: ["144", "124", "164", "132"], a: "144" },
-            { q: "What is the next prime number after 7?", o: ["9", "11", "13", "10"], a: "11" },
-            { q: "What is 5 + 7?", o: ["10", "11", "12", "13"], a: "12" },
-            { q: "If you have 10 apples and give away 3, how many are left?", o: ["5", "6", "7", "8"], a: "7" },
-            { q: "What is 3 x 4?", o: ["9", "10", "11", "12"], a: "12" },
-            { q: "How many sides does a square have?", o: ["3", "4", "5", "6"], a: "4" },
-            { q: "What is 20 divided by 4?", o: ["4", "5", "6", "10"], a: "5" },
-            { q: "Which number is bigger: 50 or 15?", o: ["50", "15", "They are equal"], a: "50" },
-            { q: "What is 100 - 25?", o: ["65", "70", "75", "80"], a: "75" },
-            { q: "What is 15 - 8?", o: ["5", "6", "7", "8"], a: "7" },
-            { q: "How many minutes are in an hour?", o: ["30", "45", "60", "90"], a: "60" },
-            { q: "What is 4 x 5?", o: ["15", "20", "25", "30"], a: "20" },
-        ],
-        logic: [
-            { q: "Which word does not belong: Apple, Banana, Carrot, Mango?", o: ["Apple", "Banana", "Carrot", "Mango"], a: "Carrot" },
-            { q: "What comes next: 2, 4, 8, 16, ...?", o: ["24", "32", "64", "18"], a: "32" },
-            { q: "Find the next letter: A, C, E, G, __", o: ["H", "I", "J", "K"], a: "I" },
-            { q: "If all cats have tails, and Fluffy is a cat, does Fluffy have a tail?", o: ["Yes", "No", "Maybe"], a: "Yes" },
-            { q: "Which shape is different: Square, Circle, Triangle?", o: ["Square", "Circle", "Triangle"], a: "Circle" },
-            { q: "What comes after Monday?", o: ["Tuesday", "Sunday", "Wednesday", "Friday"], a: "Tuesday" },
-            { q: "Which one is a fruit: Potato, Onion, Strawberry, Cabbage?", o: ["Potato", "Onion", "Strawberry", "Cabbage"], a: "Strawberry" },
-            { q: "If today is Tuesday, what is the day after tomorrow?", o: ["Wednesday", "Thursday", "Friday", "Monday"], a: "Thursday" },
-            { q: "Which is the odd one out?", o: ["Car", "Bus", "Train", "Apple"], a: "Apple" },
-            { q: "If you pass the person in second place in a race, what place are you in?", o: ["First", "Second", "Third", "Last"], a: "Second" },
-        ],
-        general: [
-            { q: "What is the capital of France?", o: ["London", "Berlin", "Paris", "Madrid"], a: "Paris" },
-            { q: "How many continents are there?", o: ["5", "6", "7", "8"], a: "7" },
-            { q: "What color is a stop sign?", o: ["Green", "Yellow", "Red", "Blue"], a: "Red" },
-            { q: "How many days are in a week?", o: ["5", "6", "7", "8"], a: "7" },
-            { q: "What is the opposite of 'hot'?", o: ["Warm", "Cold", "Icy", "Spicy"], a: "Cold" },
-            { q: "What sound does a dog make?", o: ["Meow", "Moo", "Woof", "Oink"], a: "Woof" },
-            { q: "What do you use to write on a blackboard?", o: ["Pen", "Chalk", "Marker", "Crayon"], a: "Chalk" },
-            { q: "What animal is known as man's best friend?", o: ["Cat", "Bird", "Dog", "Horse"], a: "Dog" },
-            { q: "How many months are in a year?", o: ["10", "11", "12", "13"], a: "12" },
-            { q: "In which direction does the sun rise?", o: ["North", "South", "East", "West"], a: "East" },
-        ],
-        science: [
-            { q: "What gas do plants absorb from the atmosphere?", o: ["Oxygen", "Nitrogen", "Carbon Dioxide", "Hydrogen"], a: "Carbon Dioxide" },
-            { q: "What is H2O commonly known as?", o: ["Salt", "Water", "Sugar", "Air"], a: "Water" },
-            { q: "What do bees make?", o: ["Syrup", "Honey", "Nectar", "Pollen"], a: "Honey" },
-            { q: "Which planet is known as the Red Planet?", o: ["Venus", "Mars", "Jupiter", "Saturn"], a: "Mars" },
-            { q: "Does ice float or sink in water?", o: ["Float", "Sink", "Depends on temperature"], a: "Float" },
-            { q: "What is the color of the sky on a clear day?", o: ["Green", "Black", "Blue", "Orange"], a: "Blue" },
-            { q: "How many legs does a spider have?", o: ["4", "6", "8", "10"], a: "8" },
-            { q: "What is the closest star to Earth?", o: ["Sirius", "Alpha Centauri", "The Sun", "Betelgeuse"], a: "The Sun" },
-            { q: "How many planets are in our solar system?", o: ["7", "8", "9", "10"], a: "8" },
-            { q: "What do caterpillars turn into?", o: ["Bees", "Butterflies", "Moths", "Spiders"], a: "Butterflies" },
-        ],
-        history: [
-            { q: "Who was the first President of the United States?", o: ["Abraham Lincoln", "Thomas Jefferson", "George Washington", "John Adams"], a: "George Washington" },
-            { q: "In which year did the Titanic sink?", o: ["1905", "1912", "1918", "1923"], a: "1912" },
-            { q: "Who is credited with inventing the light bulb?", o: ["Nikola Tesla", "Benjamin Franklin", "Thomas Edison", "Alexander Graham Bell"], a: "Thomas Edison" },
-            { q: "The Great Pyramids are in which country?", o: ["Mexico", "Sudan", "Egypt", "Greece"], a: "Egypt" },
-            { q: "The Great Wall is a famous landmark in which country?", o: ["Japan", "India", "China", "Korea"], a: "China" },
-            { q: "Who was the famous queen of ancient Egypt known for her beauty?", o: ["Nefertiti", "Hatshepsut", "Cleopatra", "Arsinoe"], a: "Cleopatra" },
-            { q: "What ancient civilization built the city of Machu Picchu?", o: ["The Maya", "The Aztec", "The Inca", "The Olmec"], a: "The Inca" },
-            { q: "Who was the 16th US President?", o: ["George Washington", "Thomas Jefferson", "Abraham Lincoln", "Theodore Roosevelt"], a: "Abraham Lincoln" },
-            { q: "What was the name of the ship the Pilgrims sailed on in 1620?", o: ["Santa Maria", "Pinta", "Mayflower", "Discovery"], a: "Mayflower" },
-            { q: "Who built the pyramids?", o: ["The Romans", "The Greeks", "The Egyptians", "The Mayans"], a: "The Egyptians" },
-        ]
-    },
-    intermediate: {
-        math: [
-            { q: "What is the square root of 169?", o: ["12", "13", "14", "15"], a: "13" },
-            { q: "If a train travels 120km in 2 hours, what is its speed?", o: ["50 km/h", "60 km/h", "100 km/h", "240 km/h"], a: "60 km/h" },
-            { q: "Solve for x: 2x + 5 = 15", o: ["x=3", "x=5", "x=7.5", "x=10"], a: "x=5" },
-            { q: "What is 15% of 200?", o: ["15", "20", "30", "40"], a: "30" },
-            { q: "A rectangle has a length of 8 and a width of 5. What is its area?", o: ["13", "26", "32", "40"], a: "40" },
-            { q: "What is the value of Pi (π) to two decimal places?", o: ["3.12", "3.14", "3.16", "3.18"], a: "3.14" },
-            { q: "If a car travels at 60 mph, how far does it go in 30 minutes?", o: ["15 miles", "30 miles", "60 miles", "90 miles"], a: "30 miles" },
-            { q: "What is the sum of the angles in a triangle?", o: ["90°", "180°", "270°", "360°"], a: "180°" },
-            { q: "What is the next number in the Fibonacci sequence: 0, 1, 1, 2, 3, 5, 8, __?", o: ["11", "12", "13", "21"], a: "13" },
-            { q: "What is 7 factorial (7!)?", o: ["49", "720", "5040", "4900"], a: "5040" },
-            { q: "What is 2^5 (2 to the power of 5)?", o: ["10", "16", "32", "64"], a: "32" },
-            { q: "Solve for y: 3y - 6 = 9", o: ["y=3", "y=4", "y=5", "y=6"], a: "y=5" },
-            { q: "What is the perimeter of a square with side length 6?", o: ["12", "18", "24", "36"], a: "24" },
-        ],
-        logic: [
-            { q: "A bat and ball cost $1.10. The bat costs $1.00 more than the ball. How much is the ball?", o: ["$0.10", "$0.05", "$1.00", "$0.50"], a: "$0.05" },
-            { q: "Which number is the odd one out: 9, 25, 49, 60?", o: ["9", "25", "49", "60"], a: "60" },
-            { q: "Book is to Reading as Fork is to ___?", o: ["Cutting", "Eating", "Holding", "Cooking"], a: "Eating" },
-            { q: "Which number completes the series: 3, 9, 27, 81, __?", o: ["162", "243", "324", "108"], a: "243" },
-            { q: "Mary's father has five daughters: Nana, Nene, Nini, Nono. What is the fifth daughter's name?", o: ["Nuna", "Nunu", "Mary", "Cannot be known"], a: "Mary" },
-            { q: "If you rearrange the letters 'CIFAIPC', you get the name of a(n):", o: ["City", "Animal", "Ocean", "Country"], a: "Ocean" },
-            { q: "A farmer has 17 sheep. All but 9 die. How many are left?", o: ["17", "9", "8", "0"], a: "9" },
-            { q: "What has an eye, but cannot see?", o: ["A potato", "A needle", "A storm", "A person"], a: "A needle" },
-            { q: "What has keys, but opens no locks?", o: ["A chest", "A map", "A piano", "A secret"], a: "A piano" },
-            { q: "A man is looking at a portrait. Someone asks whose portrait he is looking at. He replies, 'Brothers and sisters I have none, but that man's father is my father's son.' Who is in the portrait?", o: ["Himself", "His son", "His father", "His grandfather"], a: "His son" },
-            { q: "Look at this series: 36, 34, 30, 28, 24, ... What number should come next?", o: ["20", "22", "23", "26"], a: "22" },
-            { q: "A word I know, six letters it contains, remove one letter and 12 remains. What is it?", o: ["Dozens", "Twelve", "Scores", "Number"], a: "Dozens" },
-            { q: "Which word means the same as 'Enormous'?", o: ["Tiny", "Average", "Huge", "Heavy"], a: "Huge" },
-        ],
-        geography: [
-            { q: "What is the longest river in the world?", o: ["Amazon", "Nile", "Yangtze", "Mississippi"], a: "Nile" },
-            { q: "Which desert is the largest in the world?", o: ["Gobi", "Sahara", "Arabian", "Antarctic Polar"], a: "Antarctic Polar" },
-            { q: "What is the capital of Japan?", o: ["Kyoto", "Osaka", "Tokyo", "Hiroshima"], a: "Tokyo" },
-            { q: "Which is the largest ocean on Earth?", o: ["Atlantic", "Indian", "Arctic", "Pacific"], a: "Pacific" },
-            { q: "Mount Everest is located in which mountain range?", o: ["The Andes", "The Rockies", "The Alps", "The Himalayas"], a: "The Himalayas" },
-            { q: "What is the currency of the United Kingdom?", o: ["Euro", "Dollar", "Pound Sterling", "Yen"], a: "Pound Sterling" },
-            { q: "Which country is known as the Land of the Rising Sun?", o: ["China", "Korea", "Japan", "Thailand"], a: "Japan" },
-            { q: "The Amazon rainforest is primarily located in which continent?", o: ["Africa", "Asia", "South America", "Australia"], a: "South America" },
-            { q: "What is the capital of Canada?", o: ["Toronto", "Vancouver", "Montreal", "Ottawa"], a: "Ottawa" },
-            { q: "What is the capital of Australia?", o: ["Sydney", "Melbourne", "Canberra", "Perth"], a: "Canberra" },
-            { q: "Which country has the most pyramids in the world?", o: ["Egypt", "Mexico", "Peru", "Sudan"], a: "Sudan" },
-            { q: "What is the smallest country in the world?", o: ["Monaco", "Nauru", "Vatican City", "Tuvalu"], a: "Vatican City" },
-            { q: "Which continent is the Sahara Desert located on?", o: ["Asia", "Africa", "South America", "Australia"], a: "Africa" },
-            { q: "What is the longest mountain range above water?", o: ["The Himalayas", "The Rockies", "The Alps", "The Andes"], a: "The Andes" },
-        ],
-        arts: [
-            { q: "Who painted the Mona Lisa?", o: ["Vincent van Gogh", "Pablo Picasso", "Leonardo da Vinci", "Claude Monet"], a: "Leonardo da Vinci" },
-            { q: "Which composer was deaf for the last part of his life?", o: ["Bach", "Mozart", "Beethoven", "Chopin"], a: "Beethoven" },
-            { q: "'The Starry Night' was painted by which artist?", o: ["Monet", "Picasso", "van Gogh", "Dali"], a: "van Gogh" },
-            { q: "In what city is the famous opera house La Scala located?", o: ["Rome", "Paris", "Vienna", "Milan"], a: "Milan" },
-            { q: "Who wrote the play 'Romeo and Juliet'?", o: ["Charles Dickens", "William Shakespeare", "George Orwell", "Jane Austen"], a: "William Shakespeare" },
-            { q: "What type of musical instrument is a cello?", o: ["Woodwind", "Brass", "Percussion", "String"], a: "String" },
-            { q: "The statue of David was sculpted by which Renaissance artist?", o: ["Donatello", "Raphael", "Leonardo da Vinci", "Michelangelo"], a: "Michelangelo" },
-            { q: "Who painted the ceiling of the Sistine Chapel?", o: ["Raphael", "Leonardo da Vinci", "Sandro Botticelli", "Michelangelo"], a: "Michelangelo" },
-            { q: "'The Thinker' is a famous bronze sculpture by which artist?", o: ["Donatello", "Auguste Rodin", "Constantin Brâncuși", "Henry Moore"], a: "Auguste Rodin" },
-            { q: "Which artist is known for cutting off his own ear?", o: ["Pablo Picasso", "Claude Monet", "Vincent van Gogh", "Salvador Dali"], a: "Vincent van Gogh" },
-            { q: "What does 'fortissimo' mean in music?", o: ["Very soft", "Very fast", "Very slow", "Very loud"], a: "Very loud" },
-            { q: "Which of these is a primary color?", o: ["Green", "Orange", "Purple", "Blue"], a: "Blue" },
-        ]
-    },
-    advanced: {
-        science: [
-            { q: "What is the powerhouse of the cell?", o: ["Nucleus", "Ribosome", "Mitochondrion", "Cell Membrane"], a: "Mitochondrion" },
-            { q: "What is the speed of light in a vacuum?", o: ["300,000 km/s", "150,000 km/s", "500,000 km/s", "1,000,000 km/s"], a: "300,000 km/s" },
-            { q: "What is the chemical symbol for Gold?", o: ["Ag", "Au", "Pb", "Fe"], a: "Au" },
-            { q: "What is the term for a solid turning directly into a gas?", o: ["Evaporation", "Condensation", "Sublimation", "Deposition"], a: "Sublimation" },
-            { q: "What is the unit of electrical resistance?", o: ["Volt", "Ampere", "Watt", "Ohm"], a: "Ohm" },
-            { q: "Which law of thermodynamics states that entropy always increases?", o: ["First Law", "Second Law", "Third Law", "Zeroth Law"], a: "Second Law" },
-            { q: "What is the most abundant element in the Earth's crust?", o: ["Iron", "Silicon", "Aluminum", "Oxygen"], a: "Oxygen" },
-            { q: "What is the name of the galaxy that contains our Solar System?", o: ["Andromeda", "Triangulum", "Whirlpool", "Milky Way"], a: "Milky Way" },
-            { q: "What does DNA stand for?", o: ["Deoxyribonucleic Acid", "Deoxyribonuclear Acid", "Dironucleic Acid", "Diribonucleic Acid"], a: "Deoxyribonucleic Acid" },
-            { q: "In physics, what is the opposite of matter?", o: ["Antimatter", "Dark Matter", "Energy", "Aether"], a: "Antimatter" },
-            { q: "What type of star is the Sun?", o: ["Red Giant", "White Dwarf", "G-type main-sequence", "Neutron Star"], a: "G-type main-sequence" },
-            { q: "Who proposed the theory of general relativity?", o: ["Isaac Newton", "Galileo Galilei", "Albert Einstein", "Stephen Hawking"], a: "Albert Einstein" },
-            { q: "What is the Heisenberg Uncertainty Principle related to?", o: ["Classical Mechanics", "Thermodynamics", "Special Relativity", "Quantum Mechanics"], a: "Quantum Mechanics" },
-            { q: "What is the process by which a cell engulfs a large particle?", o: ["Pinocytosis", "Exocytosis", "Phagocytosis", "Osmosis"], a: "Phagocytosis" },
-            { q: "What is the hardest natural substance on Earth?", o: ["Graphite", "Quartz", "Diamond", "Graphene"], a: "Diamond" },
-            { q: "What is the main structural component of plant cell walls?", o: ["Glucose", "Cellulose", "Keratin", "Starch"], a: "Cellulose" },
-            { q: "Which elementary particle carries a positive charge?", o: ["Electron", "Neutron", "Proton", "Photon"], a: "Proton" },
-        ],
-        sociology: [
-            { q: "Who is considered the 'father of sociology'?", o: ["Karl Marx", "Emile Durkheim", "Max Weber", "Auguste Comte"], a: "Auguste Comte" },
-            { q: "What is 'anomie' according to Durkheim?", o: ["Social solidarity", "A state of normlessness", "Class conflict", "Collective consciousness"], a: "A state of normlessness" },
-            { q: "What did Max Weber mean by the 'iron cage' of rationality?", o: ["Freedom through bureaucracy", "Trapped by rational systems", "The power of charisma", "Religious salvation"], a: "Trapped by rational systems" },
-            { q: "What is the 'looking-glass self' theory by Charles Cooley?", o: ["Self-perception based on others' views", "Innate self-concept", "Economic self-interest", "Genetic personality"], a: "Self-perception based on others' views" },
-            { q: "What is the difference between 'sex' and 'gender' in sociology?", o: ["They are the same", "Sex is biological, gender is social", "Sex is social, gender is biological", "They are unrelated concepts"], a: "Sex is biological, gender is social" },
-            { q: "What is social stratification?", o: ["Social equality", "Random social structure", "Hierarchical arrangement of social groups", "Cultural assimilation"], a: "Hierarchical arrangement of social groups" },
-            { q: "Define 'cultural relativism'.", o: ["Belief one's own culture is superior", "Judging a culture by its own standards", "A culture with no norms", "The mixing of cultures"], a: "Judging a culture by its own standards" },
-            { q: "What is gentrification?", o: ["Urban decay", "Suburban sprawl", "Renovation of poor urban areas by affluent people", "Rural migration"], a: "Renovation of poor urban areas by affluent people" },
-            { q: "What is the 'Thomas Theorem'?", o: ["If men define situations as real, they are real in their consequences", "Power corrupts absolutely", "Society is a stage", "The survival of the fittest"], a: "If men define situations as real, they are real in their consequences" },
-            { q: "Who wrote 'The Sociological Imagination'?", o: ["Talcott Parsons", "Robert Merton", "C. Wright Mills", "Erving Goffman"], a: "C. Wright Mills" },
-            { q: "What is 'cultural capital' as defined by Pierre Bourdieu?", o: ["Financial wealth", "The social assets of a person (education, intellect, style of speech, etc.)", "Political power", "Physical property"], a: "The social assets of a person (education, intellect, style of speech, etc.)" },
-            { q: "What is the term for the blending of culturally distinct groups into a single group?", o: ["Segregation", "Pluralism", "Assimilation", "Multiculturalism"], a: "Assimilation" },
-            { q: "Who coined the term 'McDonaldization' of society?", o: ["George Ritzer", "Erving Goffman", "Max Weber", "Karl Marx"], a: "George Ritzer" },
-            { q: "What is 'ethnocentrism'?", o: ["Loving all cultures equally", "Judging other cultures by the standards of one's own", "The study of ancient ethnic groups", "Blending two cultures together"], a: "Judging other cultures by the standards of one's own" },
-        ],
-        logic: [
-            { q: "There are 8 balls, one is slightly heavier. With a balance scale, what's the minimum weighings to find it?", o: ["1", "2", "3", "4"], a: "2" },
-            { q: "If some A are B, and all B are C, can we conclude some A are C?", o: ["Yes", "No", "Only if all A are B"], a: "Yes" },
-            { q: "You have two guards and two doors. One path is to freedom, one to death. One guard always lies, one always tells the truth. What single question do you ask a guard to find the door to freedom?", o: ["Which door is freedom?", "Are you the liar?", "Which door would the other guard say leads to freedom?", "Is the sky blue?"], a: "Which door would the other guard say leads to freedom?" },
-            { q: "What is the next number in the sequence: 1, 11, 21, 1211, 111221, ...?", o: ["312211", "212231", "132211", "311221"], a: "312211" },
-            { q: "What is a syllogism?", o: ["A form of deductive reasoning", "A type of logical fallacy", "A paradox", "An unsolved problem"], a: "A form of deductive reasoning" },
-            { q: "What is Occam's Razor?", o: ["The most complex solution is best", "The simplest explanation is usually the right one", "A problem with no solution", "A philosophical tool for shaving"], a: "The simplest explanation is usually the right one" },
-            { q: "What is a 'red herring' in an argument?", o: ["The main point", "A supporting fact", "A clue that is intentionally misleading", "The conclusion"], a: "A clue that is intentionally misleading" },
-            { q: "What is the difference between deductive and inductive reasoning?", o: ["No difference", "Deductive is specific to general, Inductive is general to specific", "Deductive is general to specific, Inductive is specific to general", "Deductive is for math, Inductive is for science"], a: "Deductive is general to specific, Inductive is specific to general" },
-            { q: "What is a paradox?", o: ["A simple truth", "A statement that contradicts itself", "A historical error", "A mathematical formula"], a: "A statement that contradicts itself" },
-            { q: "If all Z are Y, and some X are Z, then which must be true?", o: ["All X are Y", "Some X are Y", "No X are Y", "All Y are Z"], a: "Some X are Y" },
-            { q: "Look at this series: 8, 22, 8, 28, 8, ... What number should come next?", o: ["9", "32", "34", "36"], a: "34" },
-            { q: "A man has 53 socks: 21 blue, 15 black, 17 red. In the dark, how many must he take out to guarantee a black pair?", o: ["17", "38", "40", "53"], a: "40" },
-            { q: "Visual Reasoning: Which figure logically belongs in the empty spot of this sequence?", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Raven_Matrix.svg/400px-Raven_Matrix.svg.png", o: ["Top Left", "Top Right", "Bottom Left", "Bottom Right"], a: "Bottom Right" }
-        ],
-        philosophy: [
-            { q: "Who wrote 'The Republic'?", o: ["Socrates", "Aristotle", "Plato", "Zeno"], a: "Plato" },
-            { q: "What is the Socratic method?", o: ["A form of inquiry based on asking and answering questions", "A lecture-based teaching style", "A method of scientific experiment", "A type of meditation"], a: "A form of inquiry based on asking and answering questions" },
-            { q: "What is Descartes' famous declaration 'Cogito, ergo sum'?", o: ["I think, therefore I am", "To be or not to be", "The unexamined life is not worth living", "God is dead"], a: "I think, therefore I am" },
-            { q: "What is utilitarianism?", o: ["A theory that actions are right if they are useful for the majority", "A theory of individual rights", "A theory of divine command", "A theory of virtue"], a: "A theory that actions are right if they are useful for the majority" },
-            { q: "What is existentialism?", o: ["A philosophy emphasizing individual freedom, responsibility, and subjectivity", "A belief that essence precedes existence", "A focus on universal truths", "A deterministic worldview"], a: "A philosophy emphasizing individual freedom, responsibility, and subjectivity" },
-            { q: "Who is famous for the concept of the 'Übermensch' or 'Overman'?", o: ["Søren Kierkegaard", "Jean-Paul Sartre", "Friedrich Nietzsche", "Albert Camus"], a: "Friedrich Nietzsche" },
-            { q: "What is Plato's Theory of Forms?", o: ["The physical world is the most real", "The non-physical Forms or Ideas represent the most accurate reality", "Reality is a social construct", "There is no objective reality"], a: "The non-physical Forms or Ideas represent the most accurate reality" },
-            { q: "What is epistemology?", o: ["The study of ethics", "The study of beauty", "The study of knowledge", "The study of existence"], a: "The study of knowledge" },
-            { q: "Plato's 'Allegory of the Cave' is meant to illustrate the difference between:", o: ["Good and evil", "Appearance and reality", "Democracy and tyranny", "Logic and emotion"], a: "Appearance and reality" },
-            { q: "Who is the author of 'Critique of Pure Reason'?", o: ["Georg Hegel", "Immanuel Kant", "Arthur Schopenhauer", "Baruch Spinoza"], a: "Immanuel Kant" },
-            { q: "What is 'tabula rasa'?", o: ["A blank slate or mind without built-in content", "A mathematical theorem", "The meaning of life", "A type of logical fallacy"], a: "A blank slate or mind without built-in content" },
-            { q: "Who famously declared 'God is dead'?", o: ["Søren Kierkegaard", "Karl Marx", "Friedrich Nietzsche", "Sigmund Freud"], a: "Friedrich Nietzsche" },
-            { q: "What is the main focus of Stoicism?", o: ["Maximizing pleasure", "Personal ethics and self-control", "Questioning reality", "Political power"], a: "Personal ethics and self-control" },
-        ],
-        economics: [
-            { q: "Who is considered the father of modern economics?", o: ["Karl Marx", "John Maynard Keynes", "Adam Smith", "Milton Friedman"], a: "Adam Smith" },
-            { q: "What is the law of supply and demand?", o: ["Price increases when supply exceeds demand", "Price decreases when demand exceeds supply", "Price is set by the government", "Price balances where supply equals demand"], a: "Price balances where supply equals demand" },
-            { q: "What is the difference between microeconomics and macroeconomics?", o: ["Micro is individual behavior, Macro is the whole economy", "Micro is the whole economy, Macro is individual behavior", "They are the same", "Micro is national, Macro is international"], a: "Micro is individual behavior, Macro is the whole economy" },
-            { q: "What does GDP stand for?", o: ["Gross Domestic Product", "General Development Plan", "Global Dollar Parity", "Government Debt Percentage"], a: "Gross Domestic Product" },
-            { q: "What is inflation?", o: ["A decrease in the general price level", "A stable price level", "An increase in the general price level", "The value of a currency"], a: "An increase in the general price level" },
-            { q: "What is opportunity cost?", o: ["The monetary price of a good", "The cost of labor and materials", "The value of the next-best alternative forgone", "The total cost of production"], a: "The value of the next-best alternative forgone" },
-            { q: "What is a monopoly?", o: ["A market with many sellers", "A market with a single seller", "A market controlled by the government", "A free market"], a: "A market with a single seller" },
-            { q: "What is the function of a central bank?", o: ["To print money and control interest rates", "To provide loans to individuals", "To regulate the stock market", "To collect taxes"], a: "To print money and control interest rates" },
-            { q: "What is 'stagflation'?", o: ["Low inflation and low unemployment", "High inflation and high unemployment", "High inflation and low unemployment", "Low inflation and high unemployment"], a: "High inflation and high unemployment" },
-            { q: "The Gini coefficient is a measure of what?", o: ["Economic growth", "International trade balance", "Income inequality", "National debt"], a: "Income inequality" },
-            { q: "What is 'fiat money'?", o: ["Money backed by gold", "Currency with no intrinsic value established by government regulation", "Money used only by banks", "Digital cryptocurrency"], a: "Currency with no intrinsic value established by government regulation" },
-            { q: "What does the Laffer curve illustrate?", o: ["The relationship between inflation and unemployment", "The relationship between tax rates and tax revenue", "The demand for luxury goods", "The cost of living index"], a: "The relationship between tax rates and tax revenue" },
-            { q: "What is an 'Oligopoly'?", o: ["A market with one seller", "A market with infinite sellers", "A market structure where a few firms hold the majority of market share", "A market completely run by the government"], a: "A market structure where a few firms hold the majority of market share" },
-        ]
-    }
-  },
-  es: {
-      beginner: { math: [ { q: "¿Cuánto es 12 x 12?", o: ["144", "124", "164", "132"], a: "144" }, { q: "¿Cuánto es 5 + 7?", o: ["10", "11", "12", "13"], a: "12" } ] }
-  },
-  fr: {
-      beginner: { math: [ { q: "Combien font 12 x 12 ?", o: ["144", "124", "164", "132"], a: "144" }, { q: "Combien font 5 + 7 ?", o: ["10", "11", "12", "13"], a: "12" } ] }
-  },
-  hi: {
-      beginner: { math: [ { q: "12 x 12 कितना होता है?", o: ["144", "124", "164", "132"], a: "144" }, { q: "5 + 7 कितना होता है?", o: ["10", "11", "12", "13"], a: "12" } ] }
-  }
-};
-
-// Fallback generator so we don't crash if a translation category is empty
-const questionBank = new Proxy(baseQuestionBank, {
-    get: function(target, lang) {
-        return target[lang] || target['en']; // Always fallback to English if language is missing
-    }
-});
+let baseQuestionBank = {};
+let questionBank = {};
 
 // 4. State Variables
 let currentLang = 'en';
@@ -366,6 +179,19 @@ let weightedScore = 0;
 let maxPossibleScore = 0;
 let questionPools = { beginner: [], intermediate: [], advanced: [] };
 let targetQuestionCount = 10;
+
+// --- True Randomization Shuffle (Fisher-Yates) ---
+function shuffleArray(array) {
+    let curId = array.length;
+    while (0 !== curId) {
+        let randId = Math.floor(Math.random() * curId);
+        curId -= 1;
+        let tmp = array[curId];
+        array[curId] = array[randId];
+        array[randId] = tmp;
+    }
+    return array;
+}
 
 // Constants
 const TIME_PER_QUESTION = 20; // Seconds
@@ -389,6 +215,8 @@ const restartBtn = document.getElementById("restart-btn");
 const terminateBtn = document.getElementById("terminate-btn");
 const iqScoreValue = document.getElementById("iq-score-value");
 const resultsGraphContainer = document.getElementById("results-graph-container");
+const explanationsContainer = document.getElementById("explanations-container");
+const explanationsList = document.getElementById("explanations-list");
 const timerText = document.getElementById("timer-text");
 const timerContainer = document.getElementById("timer-container");
 const highScoreDisplay = document.getElementById("high-score-display");
@@ -469,15 +297,27 @@ function generateAndStartQuiz() {
 }
 
 function fillPool(diff, cat) {
-    let levelQs = questionBank[currentLang][diff] || questionBank['en'][diff];
+    let langObj = questionBank[currentLang] || questionBank['en'];
+    let langLevel = langObj[diff] || {};
+    let enLevel = questionBank['en'][diff] || {};
+    
     let available = [];
+    
     if (cat === 'all') {
-        for (const c in levelQs) available.push(...levelQs[c]);
-    } else if (levelQs[cat]) {
-        available.push(...levelQs[cat]);
+        const allCats = new Set([...Object.keys(langLevel), ...Object.keys(enLevel)]);
+        allCats.forEach(c => {
+            if (langLevel[c] && langLevel[c].length > 0) available.push(...langLevel[c]);
+            else if (enLevel[c]) available.push(...enLevel[c]);
+        });
+    } else {
+        if (langLevel[cat] && langLevel[cat].length > 0) available.push(...langLevel[cat]);
+        else if (enLevel[cat]) available.push(...enLevel[cat]);
     }
-    // Map them with a difficulty property for weighted scoring
-    questionPools[diff] = available.map(q => ({ ...q, difficulty: diff })).sort(() => 0.5 - Math.random());
+    
+    // Map them with a difficulty property for weighted scoring and properly shuffle
+    // We also make a deep copy so we don't accidentally mutate the bank
+    let mappedQuestions = available.map(q => ({ ...q, difficulty: diff, o: [...q.o] }));
+    questionPools[diff] = shuffleArray(mappedQuestions);
 }
 
 function getNextQuestion() {
@@ -555,6 +395,7 @@ function handleTimeout() {
 }
 
 function loadQuestion() {
+    const dict = uiTranslations[currentLang] || uiTranslations['en'];
     if (currentIndex >= targetQuestionCount && gameMode !== 'sprint') {
         showResults();
         return;
@@ -584,9 +425,10 @@ function loadQuestion() {
         questionImageElement.classList.remove('hidden');
     } else {
         questionImageElement.classList.add('hidden');
+        questionImageElement.src = "";
     }
     
-    progressText.textContent = gameMode === 'sprint' ? `Points: ${weightedScore}` : `Question ${currentIndex + 1} of ${targetQuestionCount}`;
+    progressText.textContent = gameMode === 'sprint' ? `${dict.prog_points}${weightedScore}` : dict.prog_question.replace('{0}', currentIndex + 1).replace('{1}', targetQuestionCount);
     
     // Update the visual progress bar width
     const progressPercentage = gameMode === 'sprint' ? ((SPRINT_TIME - globalTimeLeft) / SPRINT_TIME) * 100 : (currentIndex / targetQuestionCount) * 100;
@@ -597,7 +439,8 @@ function loadQuestion() {
     optionsContainer.classList.remove("options-disabled"); // Re-enable clicks
 
     // Generate new buttons for the current question
-    currentQuestion.o.forEach(option => {
+    let randomizedOptions = shuffleArray([...currentQuestion.o]); // clone and shuffle
+    randomizedOptions.forEach(option => {
         const button = document.createElement("button");
         button.textContent = option;
         button.classList.add("option-btn");
@@ -617,6 +460,7 @@ function loadQuestion() {
 }
 
 function handleAnswer(selectedOption, selectedButton) {
+    const dict = uiTranslations[currentLang] || uiTranslations['en'];
     // Stop the timer as soon as an answer is given or time runs out
     clearInterval(questionTimerInterval);
 
@@ -636,7 +480,13 @@ function handleAnswer(selectedOption, selectedButton) {
 
     // Check answer (if an option was selected) and log result for the graph
     const isCorrect = selectedOption === currentQuestion.a;
-    answerLog.push({ question: currentQuestion.q, correct: isCorrect });
+    answerLog.push({
+        question: currentQuestion.q,
+        correct: isCorrect,
+        userAnswer: selectedOption || dict.ans_timeout,
+        correctAnswer: currentQuestion.a,
+        explanation: currentQuestion.exp || dict.exp_default.replace('{0}', currentQuestion.a)
+    });
 
     const qWeight = getWeight(currentQuestion.difficulty);
     maxPossibleScore += qWeight;
@@ -735,6 +585,8 @@ function renderResultsGraph() {
 }
 
 function showResults() {
+    const dict = uiTranslations[currentLang] || uiTranslations['en'];
+    
     // Swap visibility of main areas
     clearInterval(questionTimerInterval); // Ensure timer is stopped
     clearInterval(globalTimerInterval);
@@ -754,15 +606,37 @@ function showResults() {
     const percentage = maxPossibleScore > 0 ? Math.round((weightedScore / maxPossibleScore) * 100) : 0;
     
     let feedbackText = "";
-    if (percentage === 100) feedbackText = "Perfect! You're a logical genius!";
-    else if (percentage >= 75) feedbackText = "Great job! You have very strong cognitive skills.";
-    else if (percentage >= 50) feedbackText = "Good effort, but there's room for improvement.";
-    else feedbackText = "Keep practicing! Logic puzzles take time and repetition.";
+    if (percentage === 100) feedbackText = dict.feedback_perfect;
+    else if (percentage >= 75) feedbackText = dict.feedback_great;
+    else if (percentage >= 50) feedbackText = dict.feedback_good;
+    else feedbackText = dict.feedback_keepPracticing;
 
-    scoreText.innerHTML = `You earned <strong>${weightedScore}</strong> points out of a possible ${maxPossibleScore} (${percentage}%).<br><br>${feedbackText}<br><small>*This is a simulated score for entertainment purposes.</small>`;
+    scoreText.innerHTML = `${dict.score_earned.replace('{0}', weightedScore).replace('{1}', maxPossibleScore).replace('{2}', percentage)}<br><br>${feedbackText}<br><small>${dict.score_simulated}</small>`;
     
     // Render the visual graph of answers
     renderResultsGraph();
+    
+    // Render explanations for incorrect answers
+    explanationsList.innerHTML = "";
+    let hasIncorrect = false;
+
+    answerLog.forEach(log => {
+        if (!log.correct) {
+            hasIncorrect = true;
+            const card = document.createElement("div");
+            card.classList.add("explanation-card");
+            card.innerHTML = `
+                <p><strong>${dict.q_label}</strong> ${log.question}</p>
+                <p><strong>${dict.your_ans}</strong> <span style="color: var(--error-color);">${log.userAnswer}</span></p>
+                <p><strong>${dict.correct_ans}</strong> <span style="color: var(--success-color);">${log.correctAnswer}</span></p>
+                <p class="exp-text">${log.explanation}</p>
+            `;
+            explanationsList.appendChild(card);
+        }
+    });
+
+    if (hasIncorrect) explanationsContainer.classList.remove("hidden");
+    else explanationsContainer.classList.add("hidden");
 }
 
 function applyTheme(theme) {
@@ -790,8 +664,10 @@ function loadInitialTheme() {
 }
 
 function populateCategories() {
+    const dict = uiTranslations[currentLang] || uiTranslations['en'];
+    categorySelection.innerHTML = `<option value="all" data-i18n="allCategories">${dict.allCategories || "All Categories"}</option>`;
+    
     const allCategories = new Set();
-    // Get all unique categories from all difficulty levels
     Object.values(questionBank['en']).forEach(level => { // Use EN as base source of truth for categories
         Object.keys(level).forEach(category => {
             allCategories.add(category);
@@ -801,8 +677,7 @@ function populateCategories() {
     allCategories.forEach(category => {
         const option = document.createElement('option');
         option.value = category;
-        // Capitalize first letter for display
-        option.textContent = category.charAt(0).toUpperCase() + category.slice(1);
+        option.textContent = dict['cat_' + category] || (category.charAt(0).toUpperCase() + category.slice(1));
         categorySelection.appendChild(option);
     });
 }
@@ -827,6 +702,7 @@ function restartQuiz() {
     // Swap visibility back to the config screen
     resultArea.classList.add("hidden");
     quizArea.classList.add("hidden");
+    explanationsContainer.classList.add("hidden");
     quizHeaderInfo.classList.add("hidden");
     terminateBtn.classList.add("hidden");
     configArea.classList.remove("hidden");
@@ -975,14 +851,14 @@ authForm.addEventListener('submit', (e) => {
             });
     } else {
         if (password !== authConfirmPassword.value) {
-            authMessage.textContent = "Passwords do not match.";
+            authMessage.textContent = dict.alert_pwdMatch;
             authSubmitBtn.disabled = false;
             authSubmitBtn.textContent = dict.signUpLink;
             return;
         }
         createUserWithEmailAndPassword(auth, email, password)
             .then(() => { 
-                authMessage.textContent = "Registration successful!";
+                authMessage.textContent = dict.alert_regSuccess;
                 authMessage.style.color = "var(--success-color)";
                 authSubmitBtn.disabled = false;
                 authSubmitBtn.innerHTML = dict.signUpLink;
@@ -999,16 +875,17 @@ authForm.addEventListener('submit', (e) => {
 forgotPasswordLink.addEventListener('click', (e) => {
     e.preventDefault();
     const email = authEmail.value.trim();
+    const dict = uiTranslations[currentLang] || uiTranslations['en'];
     
     if (!email) {
-        authMessage.textContent = "Please enter your email address first to reset your password.";
+        authMessage.textContent = dict.alert_enterEmail;
         authMessage.style.color = "var(--error-color)";
         return;
     }
 
     sendPasswordResetEmail(auth, email)
         .then(() => {
-            authMessage.textContent = "Password reset email sent! Check your inbox.";
+            authMessage.textContent = dict.alert_resetSent;
             authMessage.style.color = "var(--success-color)";
         })
         .catch((error) => {
@@ -1020,30 +897,31 @@ forgotPasswordLink.addEventListener('click', (e) => {
 // Initialize Google Auth Provider
 const googleProvider = new GoogleAuthProvider();
 
-googleLoginBtn.addEventListener('click', () => {
+googleLoginBtn.addEventListener('click', (e) => {
+    e.preventDefault();
     SoundEngine.init();
     const originalContent = googleLoginBtn.innerHTML;
-    const dict = uiTranslations[currentLang];
-    googleLoginBtn.disabled = true;
+    const dict = uiTranslations[currentLang] || uiTranslations['en'];
+    
+    // Do not disable the button before opening the popup to avoid strict browser popup blockers
     googleLoginBtn.innerHTML = `<span class="spinner"></span> ${dict.wait}`;
 
     signInWithPopup(auth, googleProvider)
         .then(() => { 
             authMessage.textContent = ""; 
-            googleLoginBtn.disabled = false;
             googleLoginBtn.innerHTML = originalContent;
         })
         .catch((error) => { 
             authMessage.textContent = error.message.replace('Firebase: ', ''); 
-            googleLoginBtn.disabled = false;
             googleLoginBtn.innerHTML = originalContent;
         });
 });
 
 logoutBtn.addEventListener('click', () => {
+    const dict = uiTranslations[currentLang] || uiTranslations['en'];
     signOut(auth).then(() => {
         setTimeout(() => {
-            authMessage.textContent = "Thank you for using IQ Master! You have been successfully logged out.";
+            authMessage.textContent = dict.alert_logoutSuccess;
             authMessage.style.color = "var(--success-color)";
         }, 50); // Set slight delay so it displays after the input clearer runs
     }).catch((error) => {
@@ -1060,18 +938,43 @@ gameModeSelect.addEventListener('change', (e) => {
 });
 languageSelect.addEventListener('change', (e) => {
     updateLanguage(e.target.value);
+    const dict = uiTranslations[currentLang] || uiTranslations['en'];
+    // If a test is actively running, prompt to restart to apply question language
+    if (!quizArea.classList.contains('hidden')) {
+        if (confirm(dict.confirm_langChange)) {
+            restartQuiz();
+        }
+    }
 });
 terminateBtn.addEventListener("click", () => {
-    if (confirm("Are you sure you want to end the test? Your progress will be lost.")) {
+    const dict = uiTranslations[currentLang] || uiTranslations['en'];
+    if (confirm(dict.confirm_endTest)) {
         restartQuiz();
     }
 });
 
-// Initial setup on page load
-loadInitialTheme();
-displayHighScore();
-populateCategories();
-updateLanguage('en'); // Set initial language
+// Fetch questions from external file and initialize app
+fetch('questions.json')
+    .then(response => {
+        if (!response.ok) throw new Error("Failed to fetch questions");
+        return response.json();
+    })
+    .then(data => {
+        baseQuestionBank = data;
+        questionBank = new Proxy(baseQuestionBank, {
+            get: function(target, lang) {
+                return target[lang] || target['en'];
+            }
+        });
+        loadInitialTheme();
+        displayHighScore();
+        populateCategories();
+        updateLanguage('en');
+    })
+    .catch(err => {
+        console.error("Initialization Error:", err);
+        authMessage.textContent = "Failed to load question bank. Ensure you are running a local server (like Live Server).";
+    });
 
 // Password Visibility Toggle
 const passwordToggles = document.querySelectorAll('.password-toggle');
