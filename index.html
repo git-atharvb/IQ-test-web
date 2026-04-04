@@ -19,8 +19,8 @@
     <div id="auth-container" class="app-container auth-box">
         <div class="auth-header">
             <img src="IQ-logo.png" alt="IQ Master Logo" class="auth-logo">
-            <h1 id="auth-title">Welcome Back</h1>
-            <p id="auth-subtitle">Log in to continue your IQ journey</p>
+            <h1 id="auth-title" data-i18n="welcomeBack">Welcome Back</h1>
+            <p id="auth-subtitle" data-i18n="loginToContinue">Log in to continue your IQ journey</p>
         </div>
 
         <form id="auth-form">
@@ -53,11 +53,11 @@
                 <a href="#" id="forgot-password-link" class="forgot-password">Forgot Password?</a>
             </div>
 
-            <button type="submit" id="auth-submit-btn" class="primary-btn auth-submit">Log In</button>
+            <button type="submit" id="auth-submit-btn" class="primary-btn auth-submit" data-i18n="loginBtn">Log In</button>
         </form>
 
         <div class="auth-divider">
-            <span>OR</span>
+            <span data-i18n="or">OR</span>
         </div>
 
         <button id="google-login-btn" class="google-btn">
@@ -67,12 +67,12 @@
                 <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
                 <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
             </svg>
-            Continue with Google
+            <span data-i18n="continueGoogle">Continue with Google</span>
         </button>
 
         <p class="auth-switch">
-            <span id="auth-switch-text">Don't have an account?</span>
-            <a href="#" id="auth-switch-link">Sign up</a>
+            <span id="auth-switch-text" data-i18n="noAccount">Don't have an account?</span>
+            <a href="#" id="auth-switch-link" data-i18n="signUpLink">Sign up</a>
         </p>
 
         <p id="auth-message" class="auth-message"></p>
@@ -116,7 +116,7 @@
             <label for="tnc-checkbox">I have read and agree to the Terms & Conditions.</label>
         </div>
         
-        <button id="tnc-accept-btn" class="primary-btn auth-submit" disabled>Accept & Continue</button>
+        <button id="tnc-accept-btn" class="primary-btn auth-submit" disabled data-i18n="acceptBtn">Accept & Continue</button>
         <button id="tnc-decline-btn" class="secondary-btn" style="width: 100%; margin-top: 15px;">Decline & Logout</button>
         
         <footer class="auth-footer" style="margin-top: 25px;">
@@ -146,40 +146,40 @@
                         </div>
                     </div>
                 </div>
-                <button id="terminate-btn" class="secondary-btn hidden">End Test</button>
-                <button id="logout-btn" class="secondary-btn">Logout</button>
+                <button id="terminate-btn" class="secondary-btn hidden" data-i18n="endTest">End Test</button>
+                <button id="logout-btn" class="secondary-btn" data-i18n="logout">Logout</button>
             </div>
         </header>
         
         <div id="config-area">
             <h2>Test Configuration</h2>
             <div id="high-score-area">
-                Your High Score: <span id="high-score-display">0</span>
+                <span data-i18n="yourHighScore">Your High Score:</span> <span id="high-score-display">0</span>
             </div>
-            <p>Choose your challenge level and the number of questions.</p>
+            <p data-i18n="chooseChallenge">Choose your challenge level and the number of questions.</p>
             
             <div class="config-group">
-                <label>Difficulty Level:</label>
+                <label data-i18n="difficulty">Difficulty Level:</label>
                 <div id="level-selection">
                     <input type="radio" id="level-beginner" name="level" value="beginner" checked>
-                    <label for="level-beginner">Beginner</label>
+                    <label for="level-beginner" data-i18n="beginner">Beginner</label>
                     <input type="radio" id="level-intermediate" name="level" value="intermediate">
-                    <label for="level-intermediate">Intermediate</label>
+                    <label for="level-intermediate" data-i18n="intermediate">Intermediate</label>
                     <input type="radio" id="level-advanced" name="level" value="advanced">
-                    <label for="level-advanced">Advanced</label>
+                    <label for="level-advanced" data-i18n="advanced">Advanced</label>
                 </div>
             </div>
 
             <div class="config-group">
-                <label for="category-selection">Category:</label>
+                <label for="category-selection" data-i18n="category">Category:</label>
                 <select id="category-selection">
-                    <option value="all">All Categories</option>
+                    <option value="all" data-i18n="allCategories">All Categories</option>
                     <!-- Options populated by JS -->
                 </select>
             </div>
 
             <div class="config-group">
-                <label>Number of Questions:</label>
+                <label data-i18n="numQuestions">Number of Questions:</label>
                 <select id="question-count">
                     <option value="10">10 Questions (Quick)</option>
                     <option value="25">25 Questions (Standard)</option>
@@ -189,10 +189,10 @@
 
             <div class="config-group zen-mode-group">
                 <input type="checkbox" id="zen-mode">
-                <label for="zen-mode">Zen Mode (No Timer)</label>
+                <label for="zen-mode" data-i18n="zenMode">Zen Mode (No Timer)</label>
             </div>
 
-            <button id="start-btn" class="primary-btn">Start Test</button>
+            <button id="start-btn" class="primary-btn" data-i18n="startTest">Start Test</button>
         </div>
 
         <main id="quiz-area" class="hidden">
@@ -203,9 +203,9 @@
         </main>
 
         <div id="result-area" class="hidden">
-            <h2>Test Complete!</h2>
+            <h2 data-i18n="testComplete">Test Complete!</h2>
             <div id="iq-score-container">
-                <span id="iq-score-label">Your Simulated IQ Score</span>
+                <span id="iq-score-label" data-i18n="simulatedScore">Your Simulated IQ Score</span>
                 <span id="iq-score-value"></span>
             </div>
             <p id="score-text"></p>
@@ -213,7 +213,7 @@
             <div id="results-graph-container">
                 <!-- Graph bars will be injected here -->
             </div>
-            <button id="restart-btn" class="primary-btn">Restart Test</button>
+            <button id="restart-btn" class="primary-btn" data-i18n="restartTest">Restart Test</button>
         </div>
         <footer>
             <p>&copy; 2024 IQ Master. All rights reserved.</p>
@@ -231,13 +231,24 @@
         </footer>
     </div>
 
-    <!-- Global Theme Switcher -->
-    <div class="global-theme-toggle theme-switcher">
+    <!-- Global Controls (Theme & Language) -->
+    <div class="global-controls">
+        <div class="language-switcher">
+            <select id="language-select">
+                <option value="en">🇺🇸 EN</option>
+                <option value="es">🇪🇸 ES</option>
+                <option value="fr">🇫🇷 FR</option>
+                <option value="hi">🇮🇳 HI</option>
+            </select>
+        </div>
+        
+        <div class="theme-switcher">
         <input type="checkbox" id="theme-toggle">
         <label for="theme-toggle" class="toggle-slider">
             <svg class="sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM7.5 12a4.5 4.5 0 119 0 4.5 4.5 0 01-9 0zM18.894 6.106a.75.75 0 010 1.06l-1.591 1.591a.75.75 0 11-1.06-1.06l1.591-1.591a.75.75 0 011.06 0zM21.75 12a.75.75 0 01-.75.75h-2.25a.75.75 0 010-1.5h2.25a.75.75 0 01.75.75zM17.894 17.894a.75.75 0 01-1.06 0l-1.591-1.591a.75.75 0 111.06-1.06l1.591 1.591a.75.75 0 010 1.06zM12 21.75a.75.75 0 01-.75-.75v-2.25a.75.75 0 011.5 0v2.25a.75.75 0 01-.75.75zM5.106 17.894a.75.75 0 010-1.06l1.591-1.591a.75.75 0 011.06 1.06l-1.591 1.591a.75.75 0 01-1.06 0zM3 12a.75.75 0 01.75-.75h2.25a.75.75 0 010 1.5H3.75A.75.75 0 013 12zM6.106 5.106a.75.75 0 011.06 0l1.591 1.591a.75.75 0 01-1.06 1.06L6.106 6.166a.75.75 0 010-1.06z"/></svg>
             <svg class="moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M9.528 1.718a.75.75 0 01.162.819A8.97 8.97 0 009 6a9 9 0 009 9 8.97 8.97 0 004.472-.69a.75.75 0 01.976.976A10.5 10.5 0 119.528 1.718z" clip-rule="evenodd" /></svg>
         </label>
+        </div>
     </div>
 
     <script type="module" src="script.js"></script>

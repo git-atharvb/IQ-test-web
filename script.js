@@ -16,8 +16,103 @@ const app = initializeApp(firebaseConfig);
 const analytics = getAnalytics(app);
 const auth = getAuth(app);
 
-// 1. Data Structure - Vastly expanded and categorized question bank
-const questionBank = {
+// --- 1. Audio & Haptic Engine ---
+const AudioContext = window.AudioContext || window.webkitAudioContext;
+let audioCtx;
+
+const SoundEngine = {
+    init: function() {
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+    },
+    playTone: function(freq, type, duration, vol=0.1) {
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+    },
+    pop: function() { this.playTone(400, 'sine', 0.1, 0.15); },
+    chime: function() { 
+        this.playTone(800, 'triangle', 0.3, 0.1); 
+        setTimeout(() => this.playTone(1200, 'triangle', 0.4, 0.1), 100);
+    },
+    buzz: function() { this.playTone(150, 'sawtooth', 0.3, 0.2); },
+    victory: function() {
+        [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => { // C Major Arpeggio
+            setTimeout(() => this.playTone(freq, 'sine', 0.4, 0.15), i * 150);
+        });
+    },
+    vibrate: function(pattern) {
+        if (navigator.vibrate) navigator.vibrate(pattern);
+    }
+};
+
+// --- 2. Localization Dictionary ---
+const uiTranslations = {
+    en: {
+        welcomeBack: "Welcome Back", loginToContinue: "Log in to continue your IQ journey",
+        loginBtn: "Log In", or: "OR", continueGoogle: "Continue with Google",
+        noAccount: "Don't have an account?", signUpLink: "Sign up", acceptBtn: "Accept & Continue",
+        endTest: "End Test", logout: "Logout", yourHighScore: "Your High Score:",
+        chooseChallenge: "Choose your challenge level and the number of questions.",
+        difficulty: "Difficulty Level:", beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced",
+        category: "Category:", allCategories: "All Categories", numQuestions: "Number of Questions:",
+        zenMode: "Zen Mode (No Timer)", startTest: "Start Test", testComplete: "Test Complete!",
+        simulatedScore: "Your Simulated IQ Score", restartTest: "Restart Test",
+        wait: "Please wait...", createAccount: "Create Account", signupText: "Sign up to start tracking your IQ scores",
+        alreadyAccount: "Already have an account?", loginLink: "Log in"
+    },
+    es: {
+        welcomeBack: "Bienvenido", loginToContinue: "Inicia sesión para continuar",
+        loginBtn: "Iniciar sesión", or: "O", continueGoogle: "Continuar con Google",
+        noAccount: "¿No tienes cuenta?", signUpLink: "Regístrate", acceptBtn: "Aceptar y continuar",
+        endTest: "Terminar prueba", logout: "Cerrar sesión", yourHighScore: "Tu puntuación más alta:",
+        chooseChallenge: "Elige tu nivel de desafío y el número de preguntas.",
+        difficulty: "Nivel de dificultad:", beginner: "Principiante", intermediate: "Intermedio", advanced: "Avanzado",
+        category: "Categoría:", allCategories: "Todas las categorías", numQuestions: "Número de preguntas:",
+        zenMode: "Modo Zen (Sin límite)", startTest: "Empezar prueba", testComplete: "¡Prueba completada!",
+        simulatedScore: "Tu coeficiente intelectual simulado", restartTest: "Reiniciar prueba",
+        wait: "Por favor espera...", createAccount: "Crear cuenta", signupText: "Regístrate para rastrear tus puntajes",
+        alreadyAccount: "¿Ya tienes cuenta?", loginLink: "Inicia sesión"
+    },
+    fr: {
+        welcomeBack: "Bon retour", loginToContinue: "Connectez-vous pour continuer",
+        loginBtn: "Connexion", or: "OU", continueGoogle: "Continuer avec Google",
+        noAccount: "Pas de compte ?", signUpLink: "S'inscrire", acceptBtn: "Accepter et continuer",
+        endTest: "Terminer le test", logout: "Déconnexion", yourHighScore: "Votre meilleur score :",
+        chooseChallenge: "Choisissez votre niveau et le nombre de questions.",
+        difficulty: "Niveau de difficulté :", beginner: "Débutant", intermediate: "Intermédiaire", advanced: "Avancé",
+        category: "Catégorie :", allCategories: "Toutes les catégories", numQuestions: "Nombre de questions :",
+        zenMode: "Mode Zen", startTest: "Commencer le test", testComplete: "Test terminé !",
+        simulatedScore: "Votre QI simulé", restartTest: "Recommencer",
+        wait: "Veuillez patienter...", createAccount: "Créer un compte", signupText: "Inscrivez-vous pour suivre vos scores",
+        alreadyAccount: "Déjà un compte ?", loginLink: "Connexion"
+    },
+    hi: {
+        welcomeBack: "वापसी पर स्वागत है", loginToContinue: "जारी रखने के लिए लॉगिन करें",
+        loginBtn: "लॉग इन करें", or: "या", continueGoogle: "Google के साथ जारी रखें",
+        noAccount: "खाता नहीं है?", signUpLink: "साइन अप करें", acceptBtn: "स्वीकार करें",
+        endTest: "टेस्ट समाप्त करें", logout: "लॉग आउट", yourHighScore: "आपका उच्चतम स्कोर:",
+        chooseChallenge: "अपना चुनौती स्तर और प्रश्नों की संख्या चुनें।",
+        difficulty: "कठिनाई स्तर:", beginner: "शुरुआती", intermediate: "माध्यमिक", advanced: "उन्नत",
+        category: "श्रेणी:", allCategories: "सभी श्रेणियाँ", numQuestions: "प्रश्नों की संख्या:",
+        zenMode: "ज़ेन मोड (कोई टाइमर नहीं)", startTest: "टेस्ट शुरू करें", testComplete: "टेस्ट पूरा हुआ!",
+        simulatedScore: "आपका अनुमानित IQ", restartTest: "फिर से शुरू करें",
+        wait: "कृपया प्रतीक्षा करें...", createAccount: "खाता बनाएं", signupText: "स्कोर ट्रैक करने के लिए साइन अप करें",
+        alreadyAccount: "क्या आपके पास पहले से खाता है?", loginLink: "लॉग इन करें"
+    }
+};
+
+// --- 3. Data Structure ---
+const baseQuestionBank = {
+  en: {
     beginner: {
         math: [
             { q: "What is 12 x 12?", o: ["144", "124", "164", "132"], a: "144" },
@@ -225,9 +320,27 @@ const questionBank = {
             { q: "What is an 'Oligopoly'?", o: ["A market with one seller", "A market with infinite sellers", "A market structure where a few firms hold the majority of market share", "A market completely run by the government"], a: "A market structure where a few firms hold the majority of market share" },
         ]
     }
+  },
+  es: {
+      beginner: { math: [ { q: "¿Cuánto es 12 x 12?", o: ["144", "124", "164", "132"], a: "144" }, { q: "¿Cuánto es 5 + 7?", o: ["10", "11", "12", "13"], a: "12" } ] }
+  },
+  fr: {
+      beginner: { math: [ { q: "Combien font 12 x 12 ?", o: ["144", "124", "164", "132"], a: "144" }, { q: "Combien font 5 + 7 ?", o: ["10", "11", "12", "13"], a: "12" } ] }
+  },
+  hi: {
+      beginner: { math: [ { q: "12 x 12 कितना होता है?", o: ["144", "124", "164", "132"], a: "144" }, { q: "5 + 7 कितना होता है?", o: ["10", "11", "12", "13"], a: "12" } ] }
+  }
 };
 
-// 2. State Variables
+// Fallback generator so we don't crash if a translation category is empty
+const questionBank = new Proxy(baseQuestionBank, {
+    get: function(target, lang) {
+        return target[lang] || target['en']; // Always fallback to English if language is missing
+    }
+});
+
+// 4. State Variables
+let currentLang = 'en';
 let currentIndex = 0;
 let score = 0;
 let currentTestQuestions = [];
@@ -261,6 +374,7 @@ const highScoreDisplay = document.getElementById("high-score-display");
 const categorySelection = document.getElementById('category-selection');
 const zenModeCheckbox = document.getElementById('zen-mode');
 const themeToggle = document.getElementById('theme-toggle');
+const languageSelect = document.getElementById('language-select');
 const authContainer = document.getElementById('auth-container');
 const tncContainer = document.getElementById('tnc-container');
 const tncCheckbox = document.getElementById('tnc-checkbox');
@@ -285,8 +399,10 @@ const authMessage = document.getElementById('auth-message');
 const logoutBtn = document.getElementById('logout-btn');
 const body = document.body;
 
-// 4. Core Functions
+// 5. Core Functions
 function generateAndStartQuiz() {
+    SoundEngine.init();
+    
     // Get user selections
     const level = document.querySelector('input[name="level"]:checked').value;
     const questionCount = parseInt(document.getElementById("question-count").value);
@@ -295,7 +411,10 @@ function generateAndStartQuiz() {
 
     // Collate all questions from the selected level
     let availableQuestions = [];
-    const levelQuestions = questionBank[level];
+    
+    // Get questions for current language, fallback to English if level doesn't exist yet
+    let levelQuestions = questionBank[currentLang][level];
+    if(!levelQuestions) levelQuestions = questionBank['en'][level];
 
     if (selectedCategory === 'all') {
         for (const category in levelQuestions) {
@@ -390,7 +509,11 @@ function loadQuestion() {
         button.dataset.value = option;
         
         // When clicked, check the answer
-        button.addEventListener("click", () => handleAnswer(option, button));
+        button.addEventListener("click", () => {
+            SoundEngine.pop();
+            SoundEngine.vibrate(30);
+            handleAnswer(option, button);
+        });
         
         optionsContainer.appendChild(button);
     });
@@ -420,9 +543,19 @@ function handleAnswer(selectedOption, selectedButton) {
 
     if (isCorrect) {
         score++;
-        if (selectedButton) selectedButton.classList.add("correct");
+        if (selectedButton) {
+            selectedButton.classList.add("correct");
+            mainAppContainer.classList.add("screen-flash-correct");
+            SoundEngine.chime();
+            SoundEngine.vibrate([50, 50, 50]);
+        }
     } else {
-        if (selectedButton) selectedButton.classList.add("incorrect");
+        if (selectedButton) {
+            selectedButton.classList.add("incorrect");
+            mainAppContainer.classList.add("screen-shake-incorrect");
+            SoundEngine.buzz();
+            SoundEngine.vibrate(200);
+        }
         // Always show the correct answer, even on timeout
         if (correctButton) correctButton.classList.add("correct");
     }
@@ -431,6 +564,8 @@ function handleAnswer(selectedOption, selectedButton) {
 
     // Wait 1.5 seconds before moving on so the user sees the visual feedback
     setTimeout(() => {
+        mainAppContainer.classList.remove("screen-flash-correct", "screen-shake-incorrect");
+        
         if (currentIndex < currentTestQuestions.length) {
             loadQuestion();
         } else {
@@ -459,6 +594,20 @@ function updateHighScore(newScore) {
     }
 }
 
+function fireConfetti() {
+    const colors = ['#8b5cf6', '#06b6d4', '#10b981', '#ef4444', '#f59e0b'];
+    for(let i=0; i<80; i++) {
+        let conf = document.createElement('div');
+        conf.classList.add('confetti-piece');
+        conf.style.left = Math.random() * 100 + 'vw';
+        conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        conf.style.animation = `confettiFall ${Math.random() * 3 + 2}s linear forwards`;
+        conf.style.animationDelay = `${Math.random() * 1.5}s`;
+        document.body.appendChild(conf);
+        setTimeout(() => conf.remove(), 5000);
+    }
+}
+
 function renderResultsGraph() {
     resultsGraphContainer.innerHTML = ""; // Clear previous graph
     answerLog.forEach(log => {
@@ -483,6 +632,9 @@ function showResults() {
     // Calculate and show simulated IQ
     const finalIQ = calculateAndDisplayIQ(score, totalQuestions);
     updateHighScore(finalIQ);
+
+    SoundEngine.victory();
+    if(score > 0) fireConfetti();
 
     // Display final score
     const percentage = totalQuestions > 0 ? Math.round((score / totalQuestions) * 100) : 0;
@@ -526,7 +678,7 @@ function loadInitialTheme() {
 function populateCategories() {
     const allCategories = new Set();
     // Get all unique categories from all difficulty levels
-    Object.values(questionBank).forEach(level => {
+    Object.values(questionBank['en']).forEach(level => { // Use EN as base source of truth for categories
         Object.keys(level).forEach(category => {
             allCategories.add(category);
         });
@@ -566,6 +718,24 @@ function restartQuiz() {
 
     // Ensure high score is up-to-date on the home screen
     displayHighScore();
+}
+
+function updateLanguage(lang) {
+    currentLang = lang;
+    const dict = uiTranslations[lang];
+    
+    // Update all elements with data-i18n attributes
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if(dict[key]) {
+            if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                el.placeholder = dict[key];
+            } else {
+                el.textContent = dict[key];
+            }
+        }
+    });
+    populateCategories(); // Refresh categories
 }
 
 // --- Authentication Functions ---
@@ -640,24 +810,25 @@ authSwitchLink.addEventListener('click', (e) => {
     e.preventDefault();
     isLoginMode = !isLoginMode;
     authMessage.textContent = "";
+    const dict = uiTranslations[currentLang];
     
     if (isLoginMode) {
-        authTitle.textContent = "Welcome Back";
-        authSubtitle.textContent = "Log in to continue your IQ journey";
+        authTitle.textContent = dict.welcomeBack;
+        authSubtitle.textContent = dict.loginToContinue;
         confirmPasswordGroup.classList.add('hidden');
         forgotPasswordContainer.classList.remove('hidden');
-        authSubmitBtn.textContent = "Log In";
-        authSwitchText.textContent = "Don't have an account?";
-        authSwitchLink.textContent = "Sign up";
+        authSubmitBtn.textContent = dict.loginBtn;
+        authSwitchText.textContent = dict.noAccount;
+        authSwitchLink.textContent = dict.signUpLink;
         authConfirmPassword.removeAttribute('required');
     } else {
-        authTitle.textContent = "Create Account";
-        authSubtitle.textContent = "Sign up to start tracking your IQ scores";
+        authTitle.textContent = dict.createAccount;
+        authSubtitle.textContent = dict.signupText;
         confirmPasswordGroup.classList.remove('hidden');
         forgotPasswordContainer.classList.add('hidden');
-        authSubmitBtn.textContent = "Sign Up";
-        authSwitchText.textContent = "Already have an account?";
-        authSwitchLink.textContent = "Log in";
+        authSubmitBtn.textContent = dict.alreadyAccount;
+        authSwitchText.textContent = dict.alreadyAccount;
+        authSwitchLink.textContent = dict.loginLink;
         authConfirmPassword.setAttribute('required', 'true');
     }
 });
@@ -667,9 +838,11 @@ authForm.addEventListener('submit', (e) => {
     
     const email = authEmail.value;
     const password = authPassword.value;
+    const dict = uiTranslations[currentLang];
+    SoundEngine.init(); // Initialize audio context on first meaningful user interaction
 
     authSubmitBtn.disabled = true;
-    authSubmitBtn.innerHTML = '<span class="spinner"></span> Please wait...';
+    authSubmitBtn.innerHTML = `<span class="spinner"></span> ${dict.wait}`;
     authMessage.style.color = "var(--error-color)"; // Reset color to error for typical messages
 
     if (isLoginMode) {
@@ -677,18 +850,18 @@ authForm.addEventListener('submit', (e) => {
             .then(() => { 
                 authMessage.textContent = ""; 
                 authSubmitBtn.disabled = false;
-                authSubmitBtn.innerHTML = "Log In";
+                authSubmitBtn.innerHTML = dict.loginBtn;
             })
             .catch((error) => { 
                 authMessage.textContent = error.message.replace('Firebase: ', ''); 
                 authSubmitBtn.disabled = false;
-                authSubmitBtn.innerHTML = "Log In";
+                authSubmitBtn.innerHTML = dict.loginBtn;
             });
     } else {
         if (password !== authConfirmPassword.value) {
             authMessage.textContent = "Passwords do not match.";
             authSubmitBtn.disabled = false;
-            authSubmitBtn.textContent = "Sign Up";
+            authSubmitBtn.textContent = dict.signUpLink;
             return;
         }
         createUserWithEmailAndPassword(auth, email, password)
@@ -696,12 +869,12 @@ authForm.addEventListener('submit', (e) => {
                 authMessage.textContent = "Registration successful!";
                 authMessage.style.color = "var(--success-color)";
                 authSubmitBtn.disabled = false;
-                authSubmitBtn.innerHTML = "Sign Up";
+                authSubmitBtn.innerHTML = dict.signUpLink;
             })
             .catch((error) => { 
                 authMessage.textContent = error.message.replace('Firebase: ', ''); 
                 authSubmitBtn.disabled = false;
-                authSubmitBtn.innerHTML = "Sign Up";
+                authSubmitBtn.innerHTML = dict.signUpLink;
             });
     }
 });
@@ -732,9 +905,11 @@ forgotPasswordLink.addEventListener('click', (e) => {
 const googleProvider = new GoogleAuthProvider();
 
 googleLoginBtn.addEventListener('click', () => {
+    SoundEngine.init();
     const originalContent = googleLoginBtn.innerHTML;
+    const dict = uiTranslations[currentLang];
     googleLoginBtn.disabled = true;
-    googleLoginBtn.innerHTML = '<span class="spinner"></span> Please wait...';
+    googleLoginBtn.innerHTML = `<span class="spinner"></span> ${dict.wait}`;
 
     signInWithPopup(auth, googleProvider)
         .then(() => { 
@@ -764,6 +939,9 @@ logoutBtn.addEventListener('click', () => {
 startBtn.addEventListener("click", generateAndStartQuiz);
 restartBtn.addEventListener("click", restartQuiz);
 themeToggle.addEventListener('change', toggleTheme);
+languageSelect.addEventListener('change', (e) => {
+    updateLanguage(e.target.value);
+});
 terminateBtn.addEventListener("click", () => {
     if (confirm("Are you sure you want to end the test? Your progress will be lost.")) {
         restartQuiz();
@@ -774,6 +952,7 @@ terminateBtn.addEventListener("click", () => {
 loadInitialTheme();
 displayHighScore();
 populateCategories();
+updateLanguage('en'); // Set initial language
 
 // Password Visibility Toggle
 const passwordToggles = document.querySelectorAll('.password-toggle');
