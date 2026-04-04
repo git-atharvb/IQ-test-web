@@ -1,3 +1,21 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-analytics.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut, GoogleAuthProvider, signInWithPopup, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDhgX9WcAEQ_kgGiFFpxWVaDSDPo7-gDIQ",
+  authDomain: "iq-test-web-ff0cd.firebaseapp.com",
+  projectId: "iq-test-web-ff0cd",
+  storageBucket: "iq-test-web-ff0cd.firebasestorage.app",
+  messagingSenderId: "814260349055",
+  appId: "1:814260349055:web:de102a540551aa7950b74a",
+  measurementId: "G-5N03TMBFRD"
+};
+
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+const auth = getAuth(app);
+
 // 1. Data Structure - Vastly expanded and categorized question bank
 const questionBank = {
     beginner: {
@@ -201,6 +219,24 @@ const highScoreDisplay = document.getElementById("high-score-display");
 const categorySelection = document.getElementById('category-selection');
 const zenModeCheckbox = document.getElementById('zen-mode');
 const themeToggle = document.getElementById('theme-toggle');
+const authContainer = document.getElementById('auth-container');
+const mainAppContainer = document.getElementById('main-app-container');
+const authForm = document.getElementById('auth-form');
+const authEmail = document.getElementById('auth-email');
+const authPassword = document.getElementById('auth-password');
+const authConfirmPassword = document.getElementById('auth-confirm-password');
+const confirmPasswordGroup = document.getElementById('confirm-password-group');
+const authSubmitBtn = document.getElementById('auth-submit-btn');
+const forgotPasswordContainer = document.getElementById('forgot-password-container');
+const forgotPasswordLink = document.getElementById('forgot-password-link');
+const userInfoDisplay = document.getElementById('user-info-display');
+const authSwitchLink = document.getElementById('auth-switch-link');
+const authSwitchText = document.getElementById('auth-switch-text');
+const authTitle = document.getElementById('auth-title');
+const authSubtitle = document.getElementById('auth-subtitle');
+const googleLoginBtn = document.getElementById('google-login-btn');
+const authMessage = document.getElementById('auth-message');
+const logoutBtn = document.getElementById('logout-btn');
 const body = document.body;
 
 // 4. Core Functions
@@ -485,6 +521,138 @@ function restartQuiz() {
     // Ensure high score is up-to-date on the home screen
     displayHighScore();
 }
+
+// --- Authentication Functions ---
+onAuthStateChanged(auth, (user) => {
+    if (user) {
+        // User is signed in, hide login window, show main app
+        authContainer.classList.add('hidden');
+        mainAppContainer.classList.remove('hidden');
+        userInfoDisplay.textContent = user.email || user.displayName || "User";
+        userInfoDisplay.style.display = "inline-block";
+    } else {
+        // User is signed out, show login window, hide main app
+        authContainer.classList.remove('hidden');
+        mainAppContainer.classList.add('hidden');
+        userInfoDisplay.textContent = "";
+        userInfoDisplay.style.display = "none";
+        
+        // Clear credentials and messages upon logout
+        authEmail.value = '';
+        authPassword.value = '';
+        authConfirmPassword.value = '';
+        authMessage.textContent = '';
+        
+        restartQuiz(); // Reset quiz state in case they log out mid-quiz
+    }
+});
+
+let isLoginMode = true;
+
+authSwitchLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    isLoginMode = !isLoginMode;
+    authMessage.textContent = "";
+    
+    if (isLoginMode) {
+        authTitle.textContent = "Welcome Back";
+        authSubtitle.textContent = "Log in to continue your IQ journey";
+        confirmPasswordGroup.classList.add('hidden');
+        forgotPasswordContainer.classList.remove('hidden');
+        authSubmitBtn.textContent = "Log In";
+        authSwitchText.textContent = "Don't have an account?";
+        authSwitchLink.textContent = "Sign up";
+        authConfirmPassword.removeAttribute('required');
+    } else {
+        authTitle.textContent = "Create Account";
+        authSubtitle.textContent = "Sign up to start tracking your IQ scores";
+        confirmPasswordGroup.classList.remove('hidden');
+        forgotPasswordContainer.classList.add('hidden');
+        authSubmitBtn.textContent = "Sign Up";
+        authSwitchText.textContent = "Already have an account?";
+        authSwitchLink.textContent = "Log in";
+        authConfirmPassword.setAttribute('required', 'true');
+    }
+});
+
+authForm.addEventListener('submit', (e) => {
+    e.preventDefault(); // Prevents page reload
+    
+    const email = authEmail.value;
+    const password = authPassword.value;
+
+    authSubmitBtn.disabled = true;
+    authSubmitBtn.textContent = "Please wait...";
+    authMessage.style.color = "var(--error-color)"; // Reset color to error for typical messages
+
+    if (isLoginMode) {
+        signInWithEmailAndPassword(auth, email, password)
+            .then(() => { 
+                authMessage.textContent = ""; 
+                authSubmitBtn.disabled = false;
+            })
+            .catch((error) => { 
+                authMessage.textContent = error.message.replace('Firebase: ', ''); 
+                authSubmitBtn.disabled = false;
+                authSubmitBtn.textContent = "Log In";
+            });
+    } else {
+        if (password !== authConfirmPassword.value) {
+            authMessage.textContent = "Passwords do not match.";
+            authSubmitBtn.disabled = false;
+            authSubmitBtn.textContent = "Sign Up";
+            return;
+        }
+        createUserWithEmailAndPassword(auth, email, password)
+            .then(() => { 
+                authMessage.textContent = "Registration successful!";
+                authMessage.style.color = "var(--success-color)";
+                authSubmitBtn.disabled = false;
+            })
+            .catch((error) => { 
+                authMessage.textContent = error.message.replace('Firebase: ', ''); 
+                authSubmitBtn.disabled = false;
+                authSubmitBtn.textContent = "Sign Up";
+            });
+    }
+});
+
+// Forgot Password Functionality
+forgotPasswordLink.addEventListener('click', (e) => {
+    e.preventDefault();
+    const email = authEmail.value.trim();
+    
+    if (!email) {
+        authMessage.textContent = "Please enter your email address first to reset your password.";
+        authMessage.style.color = "var(--error-color)";
+        return;
+    }
+
+    sendPasswordResetEmail(auth, email)
+        .then(() => {
+            authMessage.textContent = "Password reset email sent! Check your inbox.";
+            authMessage.style.color = "var(--success-color)";
+        })
+        .catch((error) => {
+            authMessage.textContent = error.message.replace('Firebase: ', '');
+            authMessage.style.color = "var(--error-color)";
+        });
+});
+
+// Initialize Google Auth Provider
+const googleProvider = new GoogleAuthProvider();
+
+googleLoginBtn.addEventListener('click', () => {
+    signInWithPopup(auth, googleProvider)
+        .then(() => { authMessage.textContent = ""; })
+        .catch((error) => { authMessage.textContent = error.message; });
+});
+
+logoutBtn.addEventListener('click', () => {
+    signOut(auth).catch((error) => {
+        console.error("Logout Error:", error);
+    });
+});
 
 // 5. Event Listeners and Initialization
 startBtn.addEventListener("click", generateAndStartQuiz);
