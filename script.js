@@ -64,10 +64,12 @@ const uiTranslations = {
         chooseChallenge: "Choose your challenge level and the number of questions.",
         difficulty: "Difficulty Level:", beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced",
         category: "Category:", allCategories: "All Categories", numQuestions: "Number of Questions:",
-        zenMode: "Zen Mode (No Timer)", startTest: "Start Test", testComplete: "Test Complete!",
+        gameMode: "Game Mode:", modeStandard: "Standard (20s / question)", modeZen: "Zen (No timer)", modeSprint: "Sprint (5 min, unlimited)",
+        startTest: "Start Test", testComplete: "Test Complete!",
         simulatedScore: "Your Simulated IQ Score", restartTest: "Restart Test",
         wait: "Please wait...", createAccount: "Create Account", signupText: "Sign up to start tracking your IQ scores",
-        alreadyAccount: "Already have an account?", loginLink: "Log in"
+        alreadyAccount: "Already have an account?", loginLink: "Log in",
+        adaptive: "Adaptive"
     },
     es: {
         welcomeBack: "Bienvenido", loginToContinue: "Inicia sesión para continuar",
@@ -77,10 +79,12 @@ const uiTranslations = {
         chooseChallenge: "Elige tu nivel de desafío y el número de preguntas.",
         difficulty: "Nivel de dificultad:", beginner: "Principiante", intermediate: "Intermedio", advanced: "Avanzado",
         category: "Categoría:", allCategories: "Todas las categorías", numQuestions: "Número de preguntas:",
-        zenMode: "Modo Zen (Sin límite)", startTest: "Empezar prueba", testComplete: "¡Prueba completada!",
+        gameMode: "Modo de juego:", modeStandard: "Estándar", modeZen: "Modo Zen", modeSprint: "Sprint (5 min)",
+        startTest: "Empezar prueba", testComplete: "¡Prueba completada!",
         simulatedScore: "Tu coeficiente intelectual simulado", restartTest: "Reiniciar prueba",
         wait: "Por favor espera...", createAccount: "Crear cuenta", signupText: "Regístrate para rastrear tus puntajes",
-        alreadyAccount: "¿Ya tienes cuenta?", loginLink: "Inicia sesión"
+        alreadyAccount: "¿Ya tienes cuenta?", loginLink: "Inicia sesión",
+        adaptive: "Adaptativo"
     },
     fr: {
         welcomeBack: "Bon retour", loginToContinue: "Connectez-vous pour continuer",
@@ -90,10 +94,12 @@ const uiTranslations = {
         chooseChallenge: "Choisissez votre niveau et le nombre de questions.",
         difficulty: "Niveau de difficulté :", beginner: "Débutant", intermediate: "Intermédiaire", advanced: "Avancé",
         category: "Catégorie :", allCategories: "Toutes les catégories", numQuestions: "Nombre de questions :",
-        zenMode: "Mode Zen", startTest: "Commencer le test", testComplete: "Test terminé !",
+        gameMode: "Mode de jeu :", modeStandard: "Standard", modeZen: "Zen", modeSprint: "Sprint (5 min)",
+        startTest: "Commencer le test", testComplete: "Test terminé !",
         simulatedScore: "Votre QI simulé", restartTest: "Recommencer",
         wait: "Veuillez patienter...", createAccount: "Créer un compte", signupText: "Inscrivez-vous pour suivre vos scores",
-        alreadyAccount: "Déjà un compte ?", loginLink: "Connexion"
+        alreadyAccount: "Déjà un compte ?", loginLink: "Connexion",
+        adaptive: "Adaptatif"
     },
     hi: {
         welcomeBack: "वापसी पर स्वागत है", loginToContinue: "जारी रखने के लिए लॉगिन करें",
@@ -103,10 +109,12 @@ const uiTranslations = {
         chooseChallenge: "अपना चुनौती स्तर और प्रश्नों की संख्या चुनें।",
         difficulty: "कठिनाई स्तर:", beginner: "शुरुआती", intermediate: "माध्यमिक", advanced: "उन्नत",
         category: "श्रेणी:", allCategories: "सभी श्रेणियाँ", numQuestions: "प्रश्नों की संख्या:",
-        zenMode: "ज़ेन मोड (कोई टाइमर नहीं)", startTest: "टेस्ट शुरू करें", testComplete: "टेस्ट पूरा हुआ!",
+        gameMode: "गेम मोड:", modeStandard: "मानक", modeZen: "ज़ेन", modeSprint: "स्प्रिंट (5 मिनट)",
+        startTest: "टेस्ट शुरू करें", testComplete: "टेस्ट पूरा हुआ!",
         simulatedScore: "आपका अनुमानित IQ", restartTest: "फिर से शुरू करें",
         wait: "कृपया प्रतीक्षा करें...", createAccount: "खाता बनाएं", signupText: "स्कोर ट्रैक करने के लिए साइन अप करें",
-        alreadyAccount: "क्या आपके पास पहले से खाता है?", loginLink: "लॉग इन करें"
+        alreadyAccount: "क्या आपके पास पहले से खाता है?", loginLink: "लॉग इन करें",
+        adaptive: "अनुकूली"
     }
 };
 
@@ -288,6 +296,7 @@ const baseQuestionBank = {
             { q: "If all Z are Y, and some X are Z, then which must be true?", o: ["All X are Y", "Some X are Y", "No X are Y", "All Y are Z"], a: "Some X are Y" },
             { q: "Look at this series: 8, 22, 8, 28, 8, ... What number should come next?", o: ["9", "32", "34", "36"], a: "34" },
             { q: "A man has 53 socks: 21 blue, 15 black, 17 red. In the dark, how many must he take out to guarantee a black pair?", o: ["17", "38", "40", "53"], a: "40" },
+            { q: "Visual Reasoning: Which figure logically belongs in the empty spot of this sequence?", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Raven_Matrix.svg/400px-Raven_Matrix.svg.png", o: ["Top Left", "Top Right", "Bottom Left", "Bottom Right"], a: "Bottom Right" }
         ],
         philosophy: [
             { q: "Who wrote 'The Republic'?", o: ["Socrates", "Aristotle", "Plato", "Zeno"], a: "Plato" },
@@ -342,19 +351,31 @@ const questionBank = new Proxy(baseQuestionBank, {
 // 4. State Variables
 let currentLang = 'en';
 let currentIndex = 0;
-let score = 0;
 let currentTestQuestions = [];
 let answerLog = []; // To store { question, correct: true/false }
-let isZenMode = false;
 let questionTimerInterval = null; // To hold the timer's interval ID
+
+// Sprint & Adaptive Mechanics Variables
+let gameMode = 'standard';
+let globalTimeLeft = 300; // 5 minutes
+let globalTimerInterval = null;
+let isAdaptive = false;
+let adaptiveStreak = 0;
+let currentDifficulty = 'beginner';
+let weightedScore = 0;
+let maxPossibleScore = 0;
+let questionPools = { beginner: [], intermediate: [], advanced: [] };
+let targetQuestionCount = 10;
 
 // Constants
 const TIME_PER_QUESTION = 20; // Seconds
+const SPRINT_TIME = 300; // 5 minutes
 const HIGH_SCORE_KEY = 'iqQuizHighScore';
 const THEME_KEY = 'iqQuizTheme';
 
 // 3. DOM Elements
 const questionTextElement = document.getElementById("question-text");
+const questionImageElement = document.getElementById("question-image");
 const optionsContainer = document.getElementById("options-container");
 const progressText = document.getElementById("progress-text");
 const progressFill = document.getElementById("progress-fill");
@@ -371,8 +392,9 @@ const resultsGraphContainer = document.getElementById("results-graph-container")
 const timerText = document.getElementById("timer-text");
 const timerContainer = document.getElementById("timer-container");
 const highScoreDisplay = document.getElementById("high-score-display");
+const questionCountSelect = document.getElementById('question-count');
 const categorySelection = document.getElementById('category-selection');
-const zenModeCheckbox = document.getElementById('zen-mode');
+const gameModeSelect = document.getElementById('game-mode');
 const themeToggle = document.getElementById('theme-toggle');
 const languageSelect = document.getElementById('language-select');
 const authContainer = document.getElementById('auth-container');
@@ -403,31 +425,29 @@ const body = document.body;
 function generateAndStartQuiz() {
     SoundEngine.init();
     
-    // Get user selections
     const level = document.querySelector('input[name="level"]:checked').value;
-    const questionCount = parseInt(document.getElementById("question-count").value);
     const selectedCategory = categorySelection.value;
-    isZenMode = zenModeCheckbox.checked;
+    gameMode = gameModeSelect.value;
+    targetQuestionCount = gameMode === 'sprint' ? Infinity : parseInt(questionCountSelect.value);
 
-    // Collate all questions from the selected level
-    let availableQuestions = [];
+    // Reset Adaptive pools & mechanics
+    questionPools = { beginner: [], intermediate: [], advanced: [] };
+    isAdaptive = level === 'adaptive';
+    adaptiveStreak = 0;
+    currentDifficulty = isAdaptive ? 'intermediate' : level; // Start adaptive in the middle
     
-    // Get questions for current language, fallback to English if level doesn't exist yet
-    let levelQuestions = questionBank[currentLang][level];
-    if(!levelQuestions) levelQuestions = questionBank['en'][level];
-
-    if (selectedCategory === 'all') {
-        for (const category in levelQuestions) {
-            availableQuestions.push(...levelQuestions[category]);
-        }
+    // Populate the drawing pools
+    if (isAdaptive) {
+        ['beginner', 'intermediate', 'advanced'].forEach(diff => fillPool(diff, selectedCategory));
     } else {
-        if (levelQuestions[selectedCategory]) {
-            availableQuestions.push(...levelQuestions[selectedCategory]);
-        }
+        fillPool(level, selectedCategory);
     }
 
-    // Shuffle the questions and slice the requested number
-    currentTestQuestions = availableQuestions.sort(() => 0.5 - Math.random()).slice(0, questionCount);
+    weightedScore = 0;
+    maxPossibleScore = 0;
+    currentIndex = 0;
+    currentTestQuestions = [];
+    answerLog = [];
 
     // Hide config screen, show quiz elements
     configArea.classList.add("hidden");
@@ -435,8 +455,11 @@ function generateAndStartQuiz() {
     quizHeaderInfo.classList.remove("hidden");
     terminateBtn.classList.remove("hidden");
 
-    // Hide timer if in Zen Mode, otherwise show it
-    if (isZenMode) {
+    clearInterval(globalTimerInterval);
+    if (gameMode === 'sprint') {
+        timerContainer.classList.remove('hidden');
+        startSprintTimer();
+    } else if (gameMode === 'zen') {
         timerContainer.classList.add('hidden');
     } else {
         timerContainer.classList.remove('hidden');
@@ -445,17 +468,76 @@ function generateAndStartQuiz() {
     loadQuestion();
 }
 
+function fillPool(diff, cat) {
+    let levelQs = questionBank[currentLang][diff] || questionBank['en'][diff];
+    let available = [];
+    if (cat === 'all') {
+        for (const c in levelQs) available.push(...levelQs[c]);
+    } else if (levelQs[cat]) {
+        available.push(...levelQs[cat]);
+    }
+    // Map them with a difficulty property for weighted scoring
+    questionPools[diff] = available.map(q => ({ ...q, difficulty: diff })).sort(() => 0.5 - Math.random());
+}
+
+function getNextQuestion() {
+    let pool = questionPools[currentDifficulty];
+    if (pool.length === 0) {
+        // If empty, downgrade or upgrade
+        if (questionPools['intermediate'].length > 0) currentDifficulty = 'intermediate';
+        else if (questionPools['advanced'].length > 0) currentDifficulty = 'advanced';
+        else if (questionPools['beginner'].length > 0) currentDifficulty = 'beginner';
+        else return null; // Complete exhaustion
+        pool = questionPools[currentDifficulty];
+    }
+    return pool.pop(); // Take last since it's already shuffled
+}
+
+function getWeight(diff) {
+    if (diff === 'advanced') return 3;
+    if (diff === 'intermediate') return 2;
+    return 1;
+}
+
+function formatTime(seconds) {
+    if (gameMode !== 'sprint') return seconds;
+    const m = Math.floor(seconds / 60);
+    const s = seconds % 60;
+    return `${m}:${s < 10 ? '0' : ''}${s}`;
+}
+
+function startSprintTimer() {
+    globalTimeLeft = SPRINT_TIME;
+    timerText.textContent = formatTime(globalTimeLeft);
+    timerText.style.color = 'var(--text-secondary)';
+    timerContainer.classList.remove('timer-low');
+
+    globalTimerInterval = setInterval(() => {
+        globalTimeLeft--;
+        timerText.textContent = formatTime(globalTimeLeft);
+        
+        if (globalTimeLeft <= 15) {
+            timerText.style.color = 'var(--error-color)';
+            timerContainer.classList.add('timer-low');
+        }
+        if (globalTimeLeft <= 0) {
+            clearInterval(globalTimerInterval);
+            showResults();
+        }
+    }, 1000);
+}
+
 function startTimer() {
     let timeLeft = TIME_PER_QUESTION;
-    timerText.textContent = timeLeft;
+    timerText.textContent = formatTime(timeLeft);
     timerText.style.color = 'var(--text-secondary)'; // Reset color
     timerContainer.classList.remove('timer-low'); // Reset pulse animation
 
     questionTimerInterval = setInterval(() => {
         timeLeft--;
-        timerText.textContent = timeLeft;
+        timerText.textContent = formatTime(timeLeft);
 
-        if (timeLeft <= 5 && !isZenMode) {
+        if (timeLeft <= 5) {
             timerText.style.color = 'var(--error-color)'; // Red color for urgency
             timerContainer.classList.add('timer-low');
         }
@@ -473,15 +555,22 @@ function handleTimeout() {
 }
 
 function loadQuestion() {
-    // If no questions were generated (e.g., a level has no questions yet), end the quiz.
-    if (currentTestQuestions.length === 0) {
+    if (currentIndex >= targetQuestionCount && gameMode !== 'sprint') {
         showResults();
         return;
     }
 
+    const nextQuestion = getNextQuestion();
+    if (!nextQuestion) {
+        showResults(); // Pool exhausted
+        return;
+    }
+    
+    currentTestQuestions[currentIndex] = nextQuestion;
+
     // Clear previous timer and start a new one
     clearInterval(questionTimerInterval);
-    if (!isZenMode) {
+    if (gameMode === 'standard') {
         startTimer();
     }
 
@@ -489,10 +578,18 @@ function loadQuestion() {
     
     // Update text elements
     questionTextElement.textContent = currentQuestion.q;
-    progressText.textContent = `Question ${currentIndex + 1} of ${currentTestQuestions.length}`;
+    
+    if (currentQuestion.img) {
+        questionImageElement.src = currentQuestion.img;
+        questionImageElement.classList.remove('hidden');
+    } else {
+        questionImageElement.classList.add('hidden');
+    }
+    
+    progressText.textContent = gameMode === 'sprint' ? `Points: ${weightedScore}` : `Question ${currentIndex + 1} of ${targetQuestionCount}`;
     
     // Update the visual progress bar width
-    const progressPercentage = (currentIndex / currentTestQuestions.length) * 100;
+    const progressPercentage = gameMode === 'sprint' ? ((SPRINT_TIME - globalTimeLeft) / SPRINT_TIME) * 100 : (currentIndex / targetQuestionCount) * 100;
     progressFill.style.width = `${progressPercentage}%`;
     
     // Clear out old options from the previous question
@@ -541,8 +638,21 @@ function handleAnswer(selectedOption, selectedButton) {
     const isCorrect = selectedOption === currentQuestion.a;
     answerLog.push({ question: currentQuestion.q, correct: isCorrect });
 
+    const qWeight = getWeight(currentQuestion.difficulty);
+    maxPossibleScore += qWeight;
+
     if (isCorrect) {
-        score++;
+        weightedScore += qWeight;
+        
+        if (isAdaptive) {
+            adaptiveStreak++;
+            if (adaptiveStreak >= 2) {
+                if (currentDifficulty === 'beginner') currentDifficulty = 'intermediate';
+                else if (currentDifficulty === 'intermediate') currentDifficulty = 'advanced';
+                adaptiveStreak = 0;
+            }
+        }
+        
         if (selectedButton) {
             selectedButton.classList.add("correct");
             mainAppContainer.classList.add("screen-flash-correct");
@@ -550,6 +660,12 @@ function handleAnswer(selectedOption, selectedButton) {
             SoundEngine.vibrate([50, 50, 50]);
         }
     } else {
+        if (isAdaptive) {
+            if (currentDifficulty === 'advanced') currentDifficulty = 'intermediate';
+            else if (currentDifficulty === 'intermediate') currentDifficulty = 'beginner';
+            adaptiveStreak = 0;
+        }
+        
         if (selectedButton) {
             selectedButton.classList.add("incorrect");
             mainAppContainer.classList.add("screen-shake-incorrect");
@@ -566,20 +682,19 @@ function handleAnswer(selectedOption, selectedButton) {
     setTimeout(() => {
         mainAppContainer.classList.remove("screen-flash-correct", "screen-shake-incorrect");
         
-        if (currentIndex < currentTestQuestions.length) {
-            loadQuestion();
-        } else {
-            showResults();
-        }
+        // In sprint mode, if global timer died during the 1.5s delay, we shouldn't load another
+        if (gameMode === 'sprint' && globalTimeLeft <= 0) return;
+        
+        loadQuestion();
     }, 1500);
 }
 
-function calculateAndDisplayIQ(score, total) {
-    if (total === 0) {
+function calculateAndDisplayIQ(achieved, possible) {
+    if (possible === 0) {
         iqScoreValue.textContent = "N/A";
         return 0;
     }
-    const percentage = (score / total);
+    const percentage = (achieved / possible);
     // This is a simplified, non-clinical mapping of percentage to an IQ-like scale (70-150)
     const simulatedIQ = Math.round(70 + (percentage * 80));
     iqScoreValue.textContent = simulatedIQ;
@@ -622,22 +737,21 @@ function renderResultsGraph() {
 function showResults() {
     // Swap visibility of main areas
     clearInterval(questionTimerInterval); // Ensure timer is stopped
+    clearInterval(globalTimerInterval);
     quizArea.classList.add("hidden");
     quizHeaderInfo.classList.add("hidden");
     terminateBtn.classList.add("hidden");
     resultArea.classList.remove("hidden");
     
-    const totalQuestions = currentTestQuestions.length;
-
     // Calculate and show simulated IQ
-    const finalIQ = calculateAndDisplayIQ(score, totalQuestions);
+    const finalIQ = calculateAndDisplayIQ(weightedScore, maxPossibleScore);
     updateHighScore(finalIQ);
 
     SoundEngine.victory();
-    if(score > 0) fireConfetti();
+    if(weightedScore > 0) fireConfetti();
 
     // Display final score
-    const percentage = totalQuestions > 0 ? Math.round((score / totalQuestions) * 100) : 0;
+    const percentage = maxPossibleScore > 0 ? Math.round((weightedScore / maxPossibleScore) * 100) : 0;
     
     let feedbackText = "";
     if (percentage === 100) feedbackText = "Perfect! You're a logical genius!";
@@ -645,7 +759,7 @@ function showResults() {
     else if (percentage >= 50) feedbackText = "Good effort, but there's room for improvement.";
     else feedbackText = "Keep practicing! Logic puzzles take time and repetition.";
 
-    scoreText.innerHTML = `You scored <strong>${score}</strong> out of ${totalQuestions} (${percentage}%).<br><br>${feedbackText}<br><small>*This is a simulated score for entertainment purposes.</small>`;
+    scoreText.innerHTML = `You earned <strong>${weightedScore}</strong> points out of a possible ${maxPossibleScore} (${percentage}%).<br><br>${feedbackText}<br><small>*This is a simulated score for entertainment purposes.</small>`;
     
     // Render the visual graph of answers
     renderResultsGraph();
@@ -701,10 +815,12 @@ function displayHighScore() {
 function restartQuiz() {
     // This function now acts as a general reset to the config screen
     if (questionTimerInterval) clearInterval(questionTimerInterval);
+    if (globalTimerInterval) clearInterval(globalTimerInterval);
 
     // Reset state variables
     currentIndex = 0;
-    score = 0;
+    weightedScore = 0;
+    maxPossibleScore = 0;
     currentTestQuestions = [];
     answerLog = [];
     
@@ -939,6 +1055,9 @@ logoutBtn.addEventListener('click', () => {
 startBtn.addEventListener("click", generateAndStartQuiz);
 restartBtn.addEventListener("click", restartQuiz);
 themeToggle.addEventListener('change', toggleTheme);
+gameModeSelect.addEventListener('change', (e) => {
+    questionCountSelect.disabled = e.target.value === 'sprint';
+});
 languageSelect.addEventListener('change', (e) => {
     updateLanguage(e.target.value);
 });

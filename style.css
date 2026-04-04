@@ -267,6 +267,14 @@ h1 {
     line-height: 1.5;
 }
 
+#question-image {
+    max-width: 100%;
+    max-height: 250px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-main);
+}
+
 #options-container {
     display: flex;
     flex-direction: column;
@@ -389,22 +397,38 @@ h1 {
 }
 
 #question-count,
-#category-selection {
+#category-selection,
+#game-mode {
     width: 100%;
-    padding: 15px;
-    border-radius: 10px;
-    border: 1px solid var(--border-color);
+    padding: 14px 45px 14px 18px;
+    border-radius: 12px;
+    border: 2px solid var(--border-color);
     font-size: 1rem;
+    font-weight: 500;
     background-color: var(--surface-color);
     color: var(--text-primary);
     outline: none;
+    cursor: pointer;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     appearance: none; /* Make select fields look modern */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 20px;
+}
+
+#question-count:hover,
+#category-selection:hover,
+#game-mode:hover {
+    border-color: var(--text-secondary);
+    background-color: var(--background-color);
 }
 
 #question-count:focus,
-#category-selection:focus {
+#category-selection:focus,
+#game-mode:focus {
     border-color: var(--primary-color);
+    background-color: rgba(139, 92, 246, 0.05); /* Slight primary tint */
     box-shadow: var(--glow-primary);
 }
 
@@ -692,24 +716,6 @@ h1 {
     color: var(--error-color);
 }
 
-.zen-mode-group {
-    text-align: center;
-    margin-top: 0;
-}
-
-.zen-mode-group input {
-    vertical-align: middle;
-    cursor: pointer;
-    accent-color: var(--primary-color);
-}
-
-.zen-mode-group label {
-    display: inline-block;
-    margin-bottom: 0;
-    font-weight: 400;
-    cursor: pointer;
-}
-
 #iq-score-container {
     margin: 20px 0;
     padding: 20px;
@@ -777,9 +783,10 @@ h1 {
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 40px;
+    min-width: 40px;
+    padding: 0 10px;
     height: 40px;
-    border-radius: 50%; /* Perfect circle */
+    border-radius: 20px; /* Pill shape to accommodate longer text */
     border: 2px solid var(--primary-color);
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }

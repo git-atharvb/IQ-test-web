@@ -167,6 +167,8 @@
                     <label for="level-intermediate" data-i18n="intermediate">Intermediate</label>
                     <input type="radio" id="level-advanced" name="level" value="advanced">
                     <label for="level-advanced" data-i18n="advanced">Advanced</label>
+                    <input type="radio" id="level-adaptive" name="level" value="adaptive">
+                    <label for="level-adaptive" data-i18n="adaptive">Adaptive</label>
                 </div>
             </div>
 
@@ -187,9 +189,13 @@
                 </select>
             </div>
 
-            <div class="config-group zen-mode-group">
-                <input type="checkbox" id="zen-mode">
-                <label for="zen-mode" data-i18n="zenMode">Zen Mode (No Timer)</label>
+            <div class="config-group">
+                <label data-i18n="gameMode">Game Mode:</label>
+                <select id="game-mode">
+                    <option value="standard" data-i18n="modeStandard">Standard (20s / question)</option>
+                    <option value="zen" data-i18n="modeZen">Zen (No timer)</option>
+                    <option value="sprint" data-i18n="modeSprint">Sprint (5 min, unlimited)</option>
+                </select>
             </div>
 
             <button id="start-btn" class="primary-btn" data-i18n="startTest">Start Test</button>
@@ -197,6 +203,7 @@
 
         <main id="quiz-area" class="hidden">
             <h2 id="question-text"></h2>
+            <img id="question-image" class="hidden" src="" alt="Visual Question" />
             <div id="options-container">
                 <!-- Option buttons will be injected here by JavaScript -->
             </div>
