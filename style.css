@@ -413,6 +413,7 @@ h1 {
     font-size: 2.2rem;
     margin-bottom: 5px;
     background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+    background-clip: text;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     letter-spacing: -0.5px;
@@ -430,7 +431,7 @@ h1 {
 
 .auth-input {
     width: 100%;
-    padding: 22px 15px 10px 15px;
+    padding: 22px 45px 10px 15px;
     border-radius: 12px;
     border: 1px solid var(--border-color);
     background-color: var(--surface-color);
@@ -467,6 +468,31 @@ h1 {
     font-size: 0.75rem;
     color: var(--primary-color);
     font-weight: 600;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.3s ease;
+}
+
+.password-toggle:hover {
+    color: var(--primary-color);
+}
+
+.password-toggle svg {
+    width: 20px;
+    height: 20px;
 }
 
 .forgot-password-container {
@@ -893,7 +919,7 @@ footer {
     }
 
     .auth-input {
-        padding: 18px 12px 8px 12px;
+        padding: 18px 40px 8px 12px;
         font-size: 0.95rem;
     }
 

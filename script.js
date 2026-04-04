@@ -29,6 +29,9 @@ const questionBank = {
             { q: "What is 20 divided by 4?", o: ["4", "5", "6", "10"], a: "5" },
             { q: "Which number is bigger: 50 or 15?", o: ["50", "15", "They are equal"], a: "50" },
             { q: "What is 100 - 25?", o: ["65", "70", "75", "80"], a: "75" },
+            { q: "What is 15 - 8?", o: ["5", "6", "7", "8"], a: "7" },
+            { q: "How many minutes are in an hour?", o: ["30", "45", "60", "90"], a: "60" },
+            { q: "What is 4 x 5?", o: ["15", "20", "25", "30"], a: "20" },
         ],
         logic: [
             { q: "Which word does not belong: Apple, Banana, Carrot, Mango?", o: ["Apple", "Banana", "Carrot", "Mango"], a: "Carrot" },
@@ -38,6 +41,9 @@ const questionBank = {
             { q: "Which shape is different: Square, Circle, Triangle?", o: ["Square", "Circle", "Triangle"], a: "Circle" },
             { q: "What comes after Monday?", o: ["Tuesday", "Sunday", "Wednesday", "Friday"], a: "Tuesday" },
             { q: "Which one is a fruit: Potato, Onion, Strawberry, Cabbage?", o: ["Potato", "Onion", "Strawberry", "Cabbage"], a: "Strawberry" },
+            { q: "If today is Tuesday, what is the day after tomorrow?", o: ["Wednesday", "Thursday", "Friday", "Monday"], a: "Thursday" },
+            { q: "Which is the odd one out?", o: ["Car", "Bus", "Train", "Apple"], a: "Apple" },
+            { q: "If you pass the person in second place in a race, what place are you in?", o: ["First", "Second", "Third", "Last"], a: "Second" },
         ],
         general: [
             { q: "What is the capital of France?", o: ["London", "Berlin", "Paris", "Madrid"], a: "Paris" },
@@ -47,6 +53,9 @@ const questionBank = {
             { q: "What is the opposite of 'hot'?", o: ["Warm", "Cold", "Icy", "Spicy"], a: "Cold" },
             { q: "What sound does a dog make?", o: ["Meow", "Moo", "Woof", "Oink"], a: "Woof" },
             { q: "What do you use to write on a blackboard?", o: ["Pen", "Chalk", "Marker", "Crayon"], a: "Chalk" },
+            { q: "What animal is known as man's best friend?", o: ["Cat", "Bird", "Dog", "Horse"], a: "Dog" },
+            { q: "How many months are in a year?", o: ["10", "11", "12", "13"], a: "12" },
+            { q: "In which direction does the sun rise?", o: ["North", "South", "East", "West"], a: "East" },
         ],
         science: [
             { q: "What gas do plants absorb from the atmosphere?", o: ["Oxygen", "Nitrogen", "Carbon Dioxide", "Hydrogen"], a: "Carbon Dioxide" },
@@ -56,6 +65,9 @@ const questionBank = {
             { q: "Does ice float or sink in water?", o: ["Float", "Sink", "Depends on temperature"], a: "Float" },
             { q: "What is the color of the sky on a clear day?", o: ["Green", "Black", "Blue", "Orange"], a: "Blue" },
             { q: "How many legs does a spider have?", o: ["4", "6", "8", "10"], a: "8" },
+            { q: "What is the closest star to Earth?", o: ["Sirius", "Alpha Centauri", "The Sun", "Betelgeuse"], a: "The Sun" },
+            { q: "How many planets are in our solar system?", o: ["7", "8", "9", "10"], a: "8" },
+            { q: "What do caterpillars turn into?", o: ["Bees", "Butterflies", "Moths", "Spiders"], a: "Butterflies" },
         ],
         history: [
             { q: "Who was the first President of the United States?", o: ["Abraham Lincoln", "Thomas Jefferson", "George Washington", "John Adams"], a: "George Washington" },
@@ -65,6 +77,9 @@ const questionBank = {
             { q: "The Great Wall is a famous landmark in which country?", o: ["Japan", "India", "China", "Korea"], a: "China" },
             { q: "Who was the famous queen of ancient Egypt known for her beauty?", o: ["Nefertiti", "Hatshepsut", "Cleopatra", "Arsinoe"], a: "Cleopatra" },
             { q: "What ancient civilization built the city of Machu Picchu?", o: ["The Maya", "The Aztec", "The Inca", "The Olmec"], a: "The Inca" },
+            { q: "Who was the 16th US President?", o: ["George Washington", "Thomas Jefferson", "Abraham Lincoln", "Theodore Roosevelt"], a: "Abraham Lincoln" },
+            { q: "What was the name of the ship the Pilgrims sailed on in 1620?", o: ["Santa Maria", "Pinta", "Mayflower", "Discovery"], a: "Mayflower" },
+            { q: "Who built the pyramids?", o: ["The Romans", "The Greeks", "The Egyptians", "The Mayans"], a: "The Egyptians" },
         ]
     },
     intermediate: {
@@ -79,6 +94,9 @@ const questionBank = {
             { q: "What is the sum of the angles in a triangle?", o: ["90°", "180°", "270°", "360°"], a: "180°" },
             { q: "What is the next number in the Fibonacci sequence: 0, 1, 1, 2, 3, 5, 8, __?", o: ["11", "12", "13", "21"], a: "13" },
             { q: "What is 7 factorial (7!)?", o: ["49", "720", "5040", "4900"], a: "5040" },
+            { q: "What is 2^5 (2 to the power of 5)?", o: ["10", "16", "32", "64"], a: "32" },
+            { q: "Solve for y: 3y - 6 = 9", o: ["y=3", "y=4", "y=5", "y=6"], a: "y=5" },
+            { q: "What is the perimeter of a square with side length 6?", o: ["12", "18", "24", "36"], a: "24" },
         ],
         logic: [
             { q: "A bat and ball cost $1.10. The bat costs $1.00 more than the ball. How much is the ball?", o: ["$0.10", "$0.05", "$1.00", "$0.50"], a: "$0.05" },
@@ -91,6 +109,9 @@ const questionBank = {
             { q: "What has an eye, but cannot see?", o: ["A potato", "A needle", "A storm", "A person"], a: "A needle" },
             { q: "What has keys, but opens no locks?", o: ["A chest", "A map", "A piano", "A secret"], a: "A piano" },
             { q: "A man is looking at a portrait. Someone asks whose portrait he is looking at. He replies, 'Brothers and sisters I have none, but that man's father is my father's son.' Who is in the portrait?", o: ["Himself", "His son", "His father", "His grandfather"], a: "His son" },
+            { q: "Look at this series: 36, 34, 30, 28, 24, ... What number should come next?", o: ["20", "22", "23", "26"], a: "22" },
+            { q: "A word I know, six letters it contains, remove one letter and 12 remains. What is it?", o: ["Dozens", "Twelve", "Scores", "Number"], a: "Dozens" },
+            { q: "Which word means the same as 'Enormous'?", o: ["Tiny", "Average", "Huge", "Heavy"], a: "Huge" },
         ],
         geography: [
             { q: "What is the longest river in the world?", o: ["Amazon", "Nile", "Yangtze", "Mississippi"], a: "Nile" },
@@ -104,6 +125,9 @@ const questionBank = {
             { q: "What is the capital of Canada?", o: ["Toronto", "Vancouver", "Montreal", "Ottawa"], a: "Ottawa" },
             { q: "What is the capital of Australia?", o: ["Sydney", "Melbourne", "Canberra", "Perth"], a: "Canberra" },
             { q: "Which country has the most pyramids in the world?", o: ["Egypt", "Mexico", "Peru", "Sudan"], a: "Sudan" },
+            { q: "What is the smallest country in the world?", o: ["Monaco", "Nauru", "Vatican City", "Tuvalu"], a: "Vatican City" },
+            { q: "Which continent is the Sahara Desert located on?", o: ["Asia", "Africa", "South America", "Australia"], a: "Africa" },
+            { q: "What is the longest mountain range above water?", o: ["The Himalayas", "The Rockies", "The Alps", "The Andes"], a: "The Andes" },
         ],
         arts: [
             { q: "Who painted the Mona Lisa?", o: ["Vincent van Gogh", "Pablo Picasso", "Leonardo da Vinci", "Claude Monet"], a: "Leonardo da Vinci" },
@@ -115,6 +139,9 @@ const questionBank = {
             { q: "The statue of David was sculpted by which Renaissance artist?", o: ["Donatello", "Raphael", "Leonardo da Vinci", "Michelangelo"], a: "Michelangelo" },
             { q: "Who painted the ceiling of the Sistine Chapel?", o: ["Raphael", "Leonardo da Vinci", "Sandro Botticelli", "Michelangelo"], a: "Michelangelo" },
             { q: "'The Thinker' is a famous bronze sculpture by which artist?", o: ["Donatello", "Auguste Rodin", "Constantin Brâncuși", "Henry Moore"], a: "Auguste Rodin" },
+            { q: "Which artist is known for cutting off his own ear?", o: ["Pablo Picasso", "Claude Monet", "Vincent van Gogh", "Salvador Dali"], a: "Vincent van Gogh" },
+            { q: "What does 'fortissimo' mean in music?", o: ["Very soft", "Very fast", "Very slow", "Very loud"], a: "Very loud" },
+            { q: "Which of these is a primary color?", o: ["Green", "Orange", "Purple", "Blue"], a: "Blue" },
         ]
     },
     advanced: {
@@ -133,6 +160,9 @@ const questionBank = {
             { q: "Who proposed the theory of general relativity?", o: ["Isaac Newton", "Galileo Galilei", "Albert Einstein", "Stephen Hawking"], a: "Albert Einstein" },
             { q: "What is the Heisenberg Uncertainty Principle related to?", o: ["Classical Mechanics", "Thermodynamics", "Special Relativity", "Quantum Mechanics"], a: "Quantum Mechanics" },
             { q: "What is the process by which a cell engulfs a large particle?", o: ["Pinocytosis", "Exocytosis", "Phagocytosis", "Osmosis"], a: "Phagocytosis" },
+            { q: "What is the hardest natural substance on Earth?", o: ["Graphite", "Quartz", "Diamond", "Graphene"], a: "Diamond" },
+            { q: "What is the main structural component of plant cell walls?", o: ["Glucose", "Cellulose", "Keratin", "Starch"], a: "Cellulose" },
+            { q: "Which elementary particle carries a positive charge?", o: ["Electron", "Neutron", "Proton", "Photon"], a: "Proton" },
         ],
         sociology: [
             { q: "Who is considered the 'father of sociology'?", o: ["Karl Marx", "Emile Durkheim", "Max Weber", "Auguste Comte"], a: "Auguste Comte" },
@@ -146,6 +176,9 @@ const questionBank = {
             { q: "What is the 'Thomas Theorem'?", o: ["If men define situations as real, they are real in their consequences", "Power corrupts absolutely", "Society is a stage", "The survival of the fittest"], a: "If men define situations as real, they are real in their consequences" },
             { q: "Who wrote 'The Sociological Imagination'?", o: ["Talcott Parsons", "Robert Merton", "C. Wright Mills", "Erving Goffman"], a: "C. Wright Mills" },
             { q: "What is 'cultural capital' as defined by Pierre Bourdieu?", o: ["Financial wealth", "The social assets of a person (education, intellect, style of speech, etc.)", "Political power", "Physical property"], a: "The social assets of a person (education, intellect, style of speech, etc.)" },
+            { q: "What is the term for the blending of culturally distinct groups into a single group?", o: ["Segregation", "Pluralism", "Assimilation", "Multiculturalism"], a: "Assimilation" },
+            { q: "Who coined the term 'McDonaldization' of society?", o: ["George Ritzer", "Erving Goffman", "Max Weber", "Karl Marx"], a: "George Ritzer" },
+            { q: "What is 'ethnocentrism'?", o: ["Loving all cultures equally", "Judging other cultures by the standards of one's own", "The study of ancient ethnic groups", "Blending two cultures together"], a: "Judging other cultures by the standards of one's own" },
         ],
         logic: [
             { q: "There are 8 balls, one is slightly heavier. With a balance scale, what's the minimum weighings to find it?", o: ["1", "2", "3", "4"], a: "2" },
@@ -157,6 +190,9 @@ const questionBank = {
             { q: "What is a 'red herring' in an argument?", o: ["The main point", "A supporting fact", "A clue that is intentionally misleading", "The conclusion"], a: "A clue that is intentionally misleading" },
             { q: "What is the difference between deductive and inductive reasoning?", o: ["No difference", "Deductive is specific to general, Inductive is general to specific", "Deductive is general to specific, Inductive is specific to general", "Deductive is for math, Inductive is for science"], a: "Deductive is general to specific, Inductive is specific to general" },
             { q: "What is a paradox?", o: ["A simple truth", "A statement that contradicts itself", "A historical error", "A mathematical formula"], a: "A statement that contradicts itself" },
+            { q: "If all Z are Y, and some X are Z, then which must be true?", o: ["All X are Y", "Some X are Y", "No X are Y", "All Y are Z"], a: "Some X are Y" },
+            { q: "Look at this series: 8, 22, 8, 28, 8, ... What number should come next?", o: ["9", "32", "34", "36"], a: "34" },
+            { q: "A man has 53 socks: 21 blue, 15 black, 17 red. In the dark, how many must he take out to guarantee a black pair?", o: ["17", "38", "40", "53"], a: "40" },
         ],
         philosophy: [
             { q: "Who wrote 'The Republic'?", o: ["Socrates", "Aristotle", "Plato", "Zeno"], a: "Plato" },
@@ -169,6 +205,9 @@ const questionBank = {
             { q: "What is epistemology?", o: ["The study of ethics", "The study of beauty", "The study of knowledge", "The study of existence"], a: "The study of knowledge" },
             { q: "Plato's 'Allegory of the Cave' is meant to illustrate the difference between:", o: ["Good and evil", "Appearance and reality", "Democracy and tyranny", "Logic and emotion"], a: "Appearance and reality" },
             { q: "Who is the author of 'Critique of Pure Reason'?", o: ["Georg Hegel", "Immanuel Kant", "Arthur Schopenhauer", "Baruch Spinoza"], a: "Immanuel Kant" },
+            { q: "What is 'tabula rasa'?", o: ["A blank slate or mind without built-in content", "A mathematical theorem", "The meaning of life", "A type of logical fallacy"], a: "A blank slate or mind without built-in content" },
+            { q: "Who famously declared 'God is dead'?", o: ["Søren Kierkegaard", "Karl Marx", "Friedrich Nietzsche", "Sigmund Freud"], a: "Friedrich Nietzsche" },
+            { q: "What is the main focus of Stoicism?", o: ["Maximizing pleasure", "Personal ethics and self-control", "Questioning reality", "Political power"], a: "Personal ethics and self-control" },
         ],
         economics: [
             { q: "Who is considered the father of modern economics?", o: ["Karl Marx", "John Maynard Keynes", "Adam Smith", "Milton Friedman"], a: "Adam Smith" },
@@ -181,6 +220,9 @@ const questionBank = {
             { q: "What is the function of a central bank?", o: ["To print money and control interest rates", "To provide loans to individuals", "To regulate the stock market", "To collect taxes"], a: "To print money and control interest rates" },
             { q: "What is 'stagflation'?", o: ["Low inflation and low unemployment", "High inflation and high unemployment", "High inflation and low unemployment", "Low inflation and high unemployment"], a: "High inflation and high unemployment" },
             { q: "The Gini coefficient is a measure of what?", o: ["Economic growth", "International trade balance", "Income inequality", "National debt"], a: "Income inequality" },
+            { q: "What is 'fiat money'?", o: ["Money backed by gold", "Currency with no intrinsic value established by government regulation", "Money used only by banks", "Digital cryptocurrency"], a: "Currency with no intrinsic value established by government regulation" },
+            { q: "What does the Laffer curve illustrate?", o: ["The relationship between inflation and unemployment", "The relationship between tax rates and tax revenue", "The demand for luxury goods", "The cost of living index"], a: "The relationship between tax rates and tax revenue" },
+            { q: "What is an 'Oligopoly'?", o: ["A market with one seller", "A market with infinite sellers", "A market structure where a few firms hold the majority of market share", "A market completely run by the government"], a: "A market structure where a few firms hold the majority of market share" },
         ]
     }
 };
@@ -540,9 +582,14 @@ onAuthStateChanged(auth, (user) => {
         // Clear credentials and messages upon logout
         authEmail.value = '';
         authPassword.value = '';
+        authPassword.type = 'password';
         authConfirmPassword.value = '';
+        authConfirmPassword.type = 'password';
         authMessage.textContent = '';
         
+        document.querySelectorAll('.password-toggle svg').forEach(svg => {
+            svg.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+        });
         restartQuiz(); // Reset quiz state in case they log out mid-quiz
     }
 });
@@ -590,6 +637,7 @@ authForm.addEventListener('submit', (e) => {
             .then(() => { 
                 authMessage.textContent = ""; 
                 authSubmitBtn.disabled = false;
+                authSubmitBtn.innerHTML = "Log In";
             })
             .catch((error) => { 
                 authMessage.textContent = error.message.replace('Firebase: ', ''); 
@@ -608,6 +656,7 @@ authForm.addEventListener('submit', (e) => {
                 authMessage.textContent = "Registration successful!";
                 authMessage.style.color = "var(--success-color)";
                 authSubmitBtn.disabled = false;
+                authSubmitBtn.innerHTML = "Sign Up";
             })
             .catch((error) => { 
                 authMessage.textContent = error.message.replace('Firebase: ', ''); 
@@ -661,7 +710,12 @@ googleLoginBtn.addEventListener('click', () => {
 });
 
 logoutBtn.addEventListener('click', () => {
-    signOut(auth).catch((error) => {
+    signOut(auth).then(() => {
+        setTimeout(() => {
+            authMessage.textContent = "Thank you for using IQ Master! You have been successfully logged out.";
+            authMessage.style.color = "var(--success-color)";
+        }, 50); // Set slight delay so it displays after the input clearer runs
+    }).catch((error) => {
         console.error("Logout Error:", error);
     });
 });
@@ -680,3 +734,19 @@ terminateBtn.addEventListener("click", () => {
 loadInitialTheme();
 displayHighScore();
 populateCategories();
+
+// Password Visibility Toggle
+const passwordToggles = document.querySelectorAll('.password-toggle');
+passwordToggles.forEach(toggle => {
+    toggle.addEventListener('click', () => {
+        const input = toggle.parentElement.querySelector('input');
+        const svg = toggle.querySelector('svg');
+        if (input.type === 'password') {
+            input.type = 'text';
+            svg.innerHTML = '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>';
+        } else {
+            input.type = 'password';
+            svg.innerHTML = '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>';
+        }
+    });
+});
