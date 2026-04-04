@@ -582,7 +582,7 @@ authForm.addEventListener('submit', (e) => {
     const password = authPassword.value;
 
     authSubmitBtn.disabled = true;
-    authSubmitBtn.textContent = "Please wait...";
+    authSubmitBtn.innerHTML = '<span class="spinner"></span> Please wait...';
     authMessage.style.color = "var(--error-color)"; // Reset color to error for typical messages
 
     if (isLoginMode) {
@@ -594,7 +594,7 @@ authForm.addEventListener('submit', (e) => {
             .catch((error) => { 
                 authMessage.textContent = error.message.replace('Firebase: ', ''); 
                 authSubmitBtn.disabled = false;
-                authSubmitBtn.textContent = "Log In";
+                authSubmitBtn.innerHTML = "Log In";
             });
     } else {
         if (password !== authConfirmPassword.value) {
@@ -612,7 +612,7 @@ authForm.addEventListener('submit', (e) => {
             .catch((error) => { 
                 authMessage.textContent = error.message.replace('Firebase: ', ''); 
                 authSubmitBtn.disabled = false;
-                authSubmitBtn.textContent = "Sign Up";
+                authSubmitBtn.innerHTML = "Sign Up";
             });
     }
 });
@@ -643,9 +643,21 @@ forgotPasswordLink.addEventListener('click', (e) => {
 const googleProvider = new GoogleAuthProvider();
 
 googleLoginBtn.addEventListener('click', () => {
+    const originalContent = googleLoginBtn.innerHTML;
+    googleLoginBtn.disabled = true;
+    googleLoginBtn.innerHTML = '<span class="spinner"></span> Please wait...';
+
     signInWithPopup(auth, googleProvider)
-        .then(() => { authMessage.textContent = ""; })
-        .catch((error) => { authMessage.textContent = error.message; });
+        .then(() => { 
+            authMessage.textContent = ""; 
+            googleLoginBtn.disabled = false;
+            googleLoginBtn.innerHTML = originalContent;
+        })
+        .catch((error) => { 
+            authMessage.textContent = error.message.replace('Firebase: ', ''); 
+            googleLoginBtn.disabled = false;
+            googleLoginBtn.innerHTML = originalContent;
+        });
 });
 
 logoutBtn.addEventListener('click', () => {
